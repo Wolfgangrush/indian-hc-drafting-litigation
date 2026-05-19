@@ -1,6 +1,6 @@
 # bench-config — Bombay High Court, Nagpur Bench
 
-**Validation depth:** Deep · battle-tested · author's primary practice court.
+**Validation depth:** Researched · awaiting Registry-acceptance validation.
 **Source authorities:** Bombay High Court (Appellate Side) Rules 1960; an Indian High Court Bench Practice Notes; an Indian High Court Civil Manual; an Indian High Court Criminal Manual.
 
 ---
