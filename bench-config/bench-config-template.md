@@ -10,10 +10,10 @@ This is a **template**. Copy this file into your case folder, rename to `bench-c
 
 ```yaml
 high_court: "Bombay High Court"          # or "Madras High Court" / "Calcutta High Court" / etc.
-bench: "Nagpur Bench"                    # or "Principal Bench (Mumbai)" / "Aurangabad Bench" / "Goa Bench" / N/A
+bench: "[Your Bench]"                    # or "Principal Bench (Mumbai)" / "Aurangabad Bench" / "Goa Bench" / N/A
 state: "Maharashtra"
 court_header_line: |
-  IN THE HIGH COURT OF JUDICATURE AT BOMBAY BENCH AT NAGPUR.
+  IN THE HIGH COURT OF JUDICATURE AT BOMBAY BENCH AT [BENCH CITY].
                                           # Exact line as accepted by your Registry.
                                           # For Bombay Principal Bench: "IN THE HIGH COURT OF JUDICATURE AT BOMBAY."
                                           # For Madras HC: "IN THE HIGH COURT OF JUDICATURE AT MADRAS."

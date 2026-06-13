@@ -18,7 +18,7 @@ hc_taxonomy_match: PIL / CRPIL (criminal PIL)
 statutory_opening: |
   PUBLIC INTEREST LITIGATION UNDER ARTICLE 226 OF THE CONSTITUTION
   OF INDIA READ WITH RULES OF THE HON'BLE HIGH COURT OF JUDICATURE
-  AT BOMBAY (NAGPUR BENCH)
+  AT BOMBAY ([PLACE] BENCH)
 accompanying_applications:
   - stay_application          # where interim relief sought
   - direction_application     # where mandamus-style direction sought during pendency

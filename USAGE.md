@@ -99,7 +99,7 @@ If you skip this step, the Drafter will fail-stop on the first invocation and re
 pil-draft                         # or civil-wp-draft / criminal-wp-draft / bail-draft / etc.
 
 ## Bench
-Bombay High Court, Nagpur Bench   # or per your bench-config
+Bombay High Court (the bench you specify)   # or per your bench-config
 
 ## Parties
 Petitioner: [Petitioner Name], [Age], [Occupation], R/o [Address]

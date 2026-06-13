@@ -23,4 +23,4 @@ Override only:
 counsel_place: "AURANGABAD"
 ```
 
-All other values per `bombay-hc-nagpur.md`. The Aurangabad Bench follows the same Appellate Side Rules + similar Practice Notes as the Nagpur Bench.
+All other values per `bombay-hc.md`. The Aurangabad Bench follows the same Appellate Side Rules + similar Practice Notes as the principal an Indian High Court benches.

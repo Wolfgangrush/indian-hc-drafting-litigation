@@ -49,10 +49,10 @@ Per-HC bench-config exemplars in `${CLAUDE_PLUGIN_ROOT}/bench-config/exemplars/`
 
 | HC | Court header (illustrative — verify against the bench's current Practice Notes) | Annexure prefix | Notable difference |
 |---|---|---|---|
-| an Indian High Court | `IN THE HIGH COURT OF JUDICATURE AT BOMBAY BENCH AT NAGPUR.` (period at end) | `ANNEXURE-` | `///VERSUS///` separator · spaced section heads (`F A C T S`) · 1.5 line spacing |
-| an Indian High Court Principal (Mumbai) | `IN THE HIGH COURT OF JUDICATURE AT BOMBAY.` | `ANNEXURE-` | similar to Nagpur with bench-specific Practice Notes |
-| an Indian High Court Aurangabad | `IN THE HIGH COURT OF JUDICATURE AT BOMBAY BENCH AT AURANGABAD.` | `ANNEXURE-` | similar to Nagpur |
-| an Indian High Court Goa | `IN THE HIGH COURT OF BOMBAY AT GOA.` | `ANNEXURE-` | similar to Nagpur with Goa-specific overlay |
+| an Indian High Court | `IN THE HIGH COURT OF JUDICATURE AT BOMBAY BENCH AT [BENCH CITY].` (period at end) | `ANNEXURE-` | `///VERSUS///` separator · spaced section heads (`F A C T S`) · 1.5 line spacing |
+| an Indian High Court Principal (Mumbai) | `IN THE HIGH COURT OF JUDICATURE AT BOMBAY.` | `ANNEXURE-` | similar to [bench city] with bench-specific Practice Notes |
+| an Indian High Court Aurangabad | `IN THE HIGH COURT OF JUDICATURE AT BOMBAY BENCH AT AURANGABAD.` | `ANNEXURE-` | similar to [bench city] |
+| an Indian High Court Goa | `IN THE HIGH COURT OF BOMBAY AT GOA.` | `ANNEXURE-` | similar to [bench city] with Goa-specific overlay |
 | Delhi HC | `IN THE HIGH COURT OF DELHI AT NEW DELHI.` | `Annexure-` (some `P-1` style) | **A4 + DOUBLE spacing** + advocate name + enrolment + phone + email at foot of pleading (Delhi HC Original Side Rules 2018) |
 | Karnataka HC | `IN THE HIGH COURT OF KARNATAKA AT BANGALORE.` | `Annexure-` | **Letter `I` is OMITTED** from annexure marks (Karnataka HC Writ Proceedings Rules 1977 sequence: A, B, C, D, E, F, G, H, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z) |
 | Madras HC | `IN THE HIGH COURT OF JUDICATURE AT MADRAS.` | `Document No.` (often) / `Annexure-` (sometimes) | Original Side / Appellate Side distinct procedures (Madras HC OS Rules 1956 + AS Rules) |
@@ -79,7 +79,7 @@ Per-HC bench-config exemplars in `${CLAUDE_PLUGIN_ROOT}/bench-config/exemplars/`
 | Tripura HC | `IN THE HIGH COURT OF TRIPURA AT AGARTALA.` | per Tripura HC Rules | post-2013 establishment |
 
 Validation depth taxonomy:
-- **Researched · awaiting Registry-acceptance validation:** Bombay (Nagpur, Principal, Aurangabad, Goa), Delhi, Karnataka, Madras, Calcutta, Allahabad, Punjab & Haryana, Gujarat, Kerala, Rajasthan, Patna, Orissa, Telangana, Andhra Pradesh — bench-config values sourced from each HC's official Rules + public practice texts; awaiting community Registry-acceptance validation.
+- **Researched · awaiting Registry-acceptance validation:** Bombay ([bench city], Principal, Aurangabad, Goa), Delhi, Karnataka, Madras, Calcutta, Allahabad, Punjab & Haryana, Gujarat, Kerala, Rajasthan, Patna, Orissa, Telangana, Andhra Pradesh — bench-config values sourced from each HC's official Rules + public practice texts; awaiting community Registry-acceptance validation.
 - **Stub · community contribution welcomed:** Gauhati, HP, J&K+Ladakh, Jharkhand, Chhattisgarh, MP, Uttarakhand, Manipur, Meghalaya, Sikkim, Tripura.
 
 ## ANNEXURE MECHANISM (bench-config-driven)
