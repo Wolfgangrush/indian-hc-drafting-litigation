@@ -18,7 +18,7 @@ hc_taxonomy_match: CONP / CP
 statutory_opening: |
   CONTEMPT PETITION UNDER SECTIONS 11, 12, 14, 15 OF THE CONTEMPT OF
   COURTS ACT, 1971 READ WITH RULES OF THE HON'BLE HIGH COURT OF
-  JUDICATURE AT BOMBAY (NAGPUR BENCH)
+  JUDICATURE AT BOMBAY ([PLACE] BENCH)
   (For [civil / criminal] contempt — fill per case)
 accompanying_applications: []
 typical_annexure_order:
