@@ -24,7 +24,7 @@
 >
 > This software generates assistive drafts and suggestions only. Every legal claim, citation, statute reference, procedural step, deadline calculation, and ground of relief must be independently verified by a qualified human practitioner before filing, advising a client, or relying on the output. The publisher accepts no liability for outputs used without verification.
 
-> 🛡️ **Privacy primitive — Reader agent invokes the gateway:** This drafting plugin's **Reader agent** (the first agent in the 6-agent pipeline) calls [pseudonymisation-gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) (MIT · wolfgang_rush) on the user's case folder BEFORE any cloud-LLM call. Real client names · government IDs · case numbers · phone numbers · currency amounts are replaced with placeholders (`[PERSON_1]` · `[AADHAAR_1]` · `[CASE_NO_1]` · etc.) in a session-scoped in-memory token map that never touches disk. Downstream agents (Format · Drafter · Verifier · Refiner) work entirely on the sanitized text. The **Overseer agent** (the final agent) calls `desanitize()` to restore real values in the final pleading before it reaches the file system. Cloud LLM vendors never see your client's real PII.
+> ⚠️ **Confidentiality notice — No built-in pseudonymisation:** Case documents you load into this plugin are sent to the AI model you use (Claude or Gemini), and the model sees real names, numbers, and figures. Any `[Placeholder]` labels in `case-facts.md` or templates are a drafting aid, NOT a privacy control. If confidentiality requires it, remove or mask client identifiers before loading documents (you can optionally use the separate [pseudonymisation-gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) repository manually beforehand).
 
 
 ## 🚀 Install — wolfgang_rush marketplace
@@ -70,7 +70,7 @@ This plugin is part of the [wolfgang_rush plugin family](https://github.com/Wolf
 
 This plugin lets an Indian advocate, sitting inside the Claude Desktop application, point to a case folder on disk and obtain a complete High-Court pleading in `.docx` form — Cause Title, Facts, Grounds, Prayer, Verification, Index, Synopsis, List of Annexures, and the accompanying applications (stay / condonation of delay / exemption / urgency) — formatted in the **specific High Court bench's idiom** sourced from a `bench-config.md` file the user places in the case folder.
 
-The pipeline is six agents running in sequence:
+The pipeline has six agents running in sequence (Stages 1–3 are required and stop after `draft-v1.docx` by default; Stages 4–6 are optional quality-control layers):
 
 1. **Reader** — extracts facts from the case folder with a per-document audit log, identifies annexure candidates, and halts if any required statute PDF is missing.
 2. **Format** — loads the case-type-specific skill template (e.g. `pil-draft`, `bail-draft`), reads the user's bench-config, substitutes the Court header / parties-separator / annexure-prefix / paper-size, and emits a `format-shell.md` ready for the Drafter.
@@ -79,7 +79,7 @@ The pipeline is six agents running in sequence:
 5. **Refiner** — applies Verifier flags, polishes language, enforces HC Registry formatting per the bench-config, strips AI-style markers (em-dashes / "moreover" / "furthermore" / "navigate" / etc.).
 6. **Overseer** — reads the polished draft with an opposing-counsel lens. Flags weak prayers, contradictory facts, attackable defects, missing limbs of argument. Outputs `opposing-notes.md` and the final draft.
 
-A built-in **code-substitution privacy firewall** replaces real client names with structural placeholders during drafting, so the underlying AI model never processes raw personal data; the final draft re-substitutes the real names locally on the user's machine.
+No built-in pseudonymisation runs: the case documents you load are sent to the AI model you use (Claude or Gemini), which sees real names, numbers, and figures. Any `[Placeholder]` labels in `case-facts.md` are a drafting aid, NOT a privacy control. If confidentiality requires it, remove or mask client identifiers manually before loading documents (you can optionally use the separate `pseudonymisation-gateway` repository beforehand).
 
 The output is what an advocate would file before an Indian High Court. **Not a template. Not a checklist. A pleading** — ready for the advocate's review, professional verification, signature, and filing.
 
@@ -89,11 +89,11 @@ The output is what an advocate would file before an Indian High Court. **Not a t
 
 India has **twenty-five High Courts** under Article 214 and Article 231 of the Constitution. This plugin supports all of them through a bench-config architecture: the structural skeleton of any HC pleading is uniform (Cause Title → Parties → Statutory Opening → Prelude → Facts → Grounds → Prayer → Verification → Counsel block → Index → Synopsis → List of Annexures), and the bench-specific elements (Court header text, Appellate-Side / Original-Side Rules reference, annexure-marker convention, paper-size / font preference, section-headers style, prayer catchall) are supplied by the user via a `bench-config.md` file in the case folder.
 
-The plugin ships with **28 ready-to-copy bench-config exemplars** — one per High Court, plus three additional an Indian High Court sub-benches (Principal Bench at Mumbai, [Your Bench], Aurangabad Bench, Goa Bench at Panaji).
+The plugin ships with **28 bench-config exemplars** (17 researched exemplars across 14 High Courts, plus 11 Section-1-only stubs awaiting community contribution that use `bench-config-template.md` defaults for Sections 2–12) — covering all 25 High Courts plus three additional Bombay High Court benches/variants (generic bench template, Principal Bench at Mumbai, Aurangabad Bench, Goa Bench at Panaji).
 
-| # | High Court | Seat | Bench-config exemplar | Validation depth at v0.1.0-alpha |
+| # | High Court | Seat | Bench-config exemplar | Validation depth at v0.2.3-alpha |
 |---|---|---|---|---|
-| 1 | **Bombay High Court — [Your Bench]** | [bench city] | `bench-config/exemplars/bombay-hc.md` | bench-config supported · community Registry-validation welcomed |
+| 1 | **Bombay High Court — Generic Bench Template (user-specified bench)** | [bench city] | `bench-config/exemplars/bombay-hc.md` | bench-config supported · community Registry-validation welcomed |
 | 2 | **Bombay High Court — Principal Bench (Mumbai)** | Mumbai | `bench-config/exemplars/bombay-hc-principal-mumbai.md` | bench-config supported · validation deepening v0.1.x |
 | 3 | **Bombay High Court — Aurangabad Bench** | Aurangabad | `bench-config/exemplars/bombay-hc-aurangabad.md` | bench-config supported · validation deepening v0.1.x |
 | 4 | **Bombay High Court — Goa Bench (Panaji)** | Panaji | `bench-config/exemplars/bombay-hc-goa.md` | bench-config supported · validation deepening v0.1.x |
@@ -134,7 +134,7 @@ The plugin ships **thirteen case-type skills**, each grounded in the statutory a
 
 ### 1. `pil-draft` — Public Interest Litigation (Article 226)
 
-**Statutory authority:** Article 226 of the Constitution + the *PIL Rules* of the specific High Court (e.g. an Indian High Court Public Interest Litigation Rules 2010). **Use case:** writ for enforcement of fundamental rights or statutory rights affecting the public at large, or a class of persons unable to approach the Court themselves. **Facts the skill asks for:** locus standi affidavit basis, the public-rights violation, the respondent authority's failure to act, the prior representations made (if any), the prayer (mandamus / certiorari / prohibition / quo warranto / specific direction). **Output:** complete PIL ready to file, with the bench's mandatory PIL-checklist annexure and the PIL Rules disclosures pre-filled.
+**Statutory authority:** Article 226 of the Constitution + the *PIL Rules* of the specific High Court (e.g. Bombay High Court Public Interest Litigation Rules 2010). **Use case:** writ for enforcement of fundamental rights or statutory rights affecting the public at large, or a class of persons unable to approach the Court themselves. **Facts the skill asks for:** locus standi affidavit basis, the public-rights violation, the respondent authority's failure to act, the prior representations made (if any), the prayer (mandamus / certiorari / prohibition / quo warranto / specific direction). **Output:** complete PIL ready to file, with the bench's mandatory PIL-checklist annexure and the PIL Rules disclosures pre-filled.
 
 ### 2. `civil-wp-draft` — Civil Writ Petition (Articles 226 / 227)
 
@@ -193,22 +193,22 @@ The plugin ships **thirteen case-type skills**, each grounded in the statutory a
 
 ## The 6-agent drafting pipeline
 
-The plugin is built on the **Anthropic Agent SDK** convention — six markdown agent files (`agents/<name>/<name>.md`) with YAML frontmatter declaring `name`, `description`, and `allowed-tools`. Each agent is invoked in sequence on a case folder and reads/writes specific files in that folder.
+The plugin is built on the **Anthropic Agent SDK** convention — six markdown agent files (`agents/<name>/<name>.md`) with YAML frontmatter declaring `name`, `description`, and `tools`. Each agent is invoked in sequence on a case folder and reads/writes specific files in that folder.
 
 ### 1. `reader` — first agent
 
 **What it reads:**
 - Every file in the case folder (`*.pdf`, `*.docx`, `*.txt`, `*.md`, `*.eml`, scanned images via OCR where present)
-- The case-type skill instruction (e.g. `skills/pil-draft/case-facts-questions.md`)
+- If specified by the user, the case-type skill instruction (e.g. `skills/pil-draft/SKILL.md`) for typical annexure ordering
 
 **What it writes:**
 - `case-folder/case-facts.md` — extracted facts with per-document audit log
 - `case-folder/annexure-candidates.md` — which documents map to which proposed annexures (A, B, C, ...)
 - `case-folder/missing-laws.md` — list of statutes referenced but not supplied as PDFs (if any required law is missing, the Reader halts and asks the user to supply the PDF before the pipeline proceeds)
 
-**Why it exists:** without a faithful fact-extraction step, the Drafter would either hallucinate facts or process raw client documents through the AI — both of which the plugin prevents.
+**Why it exists:** without a faithful fact-extraction step, the Drafter would be more prone to hallucinating facts; Reader extracts and structures facts into `case-facts.md` (loaded case documents are still sent to the AI model, which sees real names, numbers, and figures unless masked beforehand).
 
-**Skills loaded:** `_drafting_common` (for pseudonymisation / privacy firewall rules) + the specific case-type skill's `case-facts-questions.md`.
+**Skills loaded:** `_drafting_common` (for anti-pollution and citation rules) + the specific case-type skill's `SKILL.md` (when specified).
 
 ### 2. `format` — second agent
 
@@ -320,6 +320,12 @@ git clone https://github.com/Wolfgangrush/indian-hc-drafting-litigation.git indi
 
 Restart the Claude Desktop application. The plugin will be auto-discovered on the next session start.
 
+### Required system & Python prerequisites (for `.docx` rendering)
+
+- **`pandoc`** (required) — `brew install pandoc` (macOS), `sudo apt install pandoc` (Linux), or `winget install JohnMacFarlane.Pandoc` (Windows)
+- **Python 3 + `python-docx`** (required) — install via `pip install -r requirements.txt` inside the plugin folder
+- On macOS/Linux, agents call `skills/_hc_pleading_base/pair_md_to_docx.sh`; on Windows PowerShell (without `bash`), use the cross-platform `python skills/_hc_pleading_base/pair_md_to_docx.py <file.md>`.
+
 ### Anthropic Plugin Marketplace (when available)
 
 When the plugin lands on the Anthropic Plugin Marketplace, you will be able to install it from inside the application's plugin browser without using `git` directly. Until then, the manual clone steps above are the canonical install method.
@@ -384,15 +390,20 @@ The plugin will run the **Reader** agent first — it will read your case folder
 
 Review `case-facts.md`. Add anything the Reader missed. Save.
 
-### Step 5 — continue the pipeline
+### Step 5 — default exit & optional QC stages
 
-The plugin will then run **Format → Drafter → Verifier → Refiner → Overseer** in sequence. At the end, you will have:
+By default, the required pipeline runs **Reader → Format → Drafter** and stops after producing:
 
-- `draft-v1.md` and `draft-v1.docx` — initial draft
-- `verification-report.md` — Verifier flags
+- `case-facts.md` (and `case-facts.docx`) — extracted facts and annexure mapping
+- `format-shell.md` (and `format-shell.docx`) — bench-substituted skeleton
+- `draft-v1.md` and `draft-v1.docx` — initial filing-grade draft
+
+Stages 4–6 (**Verifier → Refiner → Overseer**) are **optional** quality-control layers (see `skills/_drafting_common/SKILL.md` §Pipeline-optionality). If you explicitly opt into them, the remaining stages produce:
+
+- `verification-report.md` (and `.docx`) — Verifier flags
 - `draft-v2.md` and `draft-v2.docx` — Refiner output
-- `opposing-notes.md` — Overseer critique
-- `final-draft.docx` — for your review
+- `opposing-notes.md` (and `.docx`) — Overseer critique
+- `final-draft.md` and `final-draft.docx` — final hardened draft for your review
 
 ### Step 6 — review, sign, file
 
@@ -407,12 +418,12 @@ Open `final-draft.docx` in Microsoft Word or LibreOffice. Read every paragraph. 
 The `bench-config.md` is how the plugin knows *which High Court* you are filing in. Every bench-specific value the Drafter needs lives in this file. A typical bench-config has fields like:
 
 ```yaml
-court_header: "IN THE HIGH COURT OF JUDICATURE AT BOMBAY, BENCH AT [BENCH CITY]."
+court_header_line: "IN THE HIGH COURT OF JUDICATURE AT BOMBAY, BENCH AT [BENCH CITY]."
 parties_separator: "...Petitioner    Versus    ...Respondent"
 annexure_prefix: "ANNEXURE-A"          # ANNEXURE-A / Annexure P/1 / Exhibit A / etc.
 paper_size: "A4"
 font_family: "Times New Roman"
-font_size: 14
+font_size_body: 14
 line_spacing: 1.5
 left_margin_cm: 4
 section_headers_style: "spaced-caps"    # F A C T S, G R O U N D S, P R A Y E R
@@ -499,7 +510,7 @@ This plugin opens that door. Benches are supported via bench-config; Registry-ac
 
 ## Roadmap
 
-- [x] **v0.1.0-alpha (current)** — universal HC pleading skeleton + 13 case-type skills + 6-agent pipeline + bench-config architecture + 28 bench exemplars
+- [x] **v0.2.3-alpha (current)** — universal HC pleading skeleton + 13 case-type skills + 6-agent pipeline (with optional Stages 4–6) + bench-config architecture + 28 bench exemplars + deterministic `.md`/`.docx` output pairing
 - [ ] **v0.1.x** — bug fixes, quality-gate iteration, language-register polish, formatting refinements driven by user feedback
 - [ ] **v0.x onward** — bench-config calibration deepening per High Court, additional case-type skills, and procedural-rule updates as they arrive
 - [ ] **v1.0.0** — Stable release after community-validated formatting and field-testing
@@ -531,7 +542,7 @@ All inquiries and feedback are handled via **GitHub Issues** on the project repo
 
 Bug reports · feature requests · bench-config contributions · improvements: open an issue.
 
-This project does not have an email contact channel and does not accept private legal-services inquiries through this repository. **No commercial engagement is offered through this plugin or its repository.**
+This project does not accept private legal-services inquiries through this repository; see [`PRIVACY.md`](./PRIVACY.md) for privacy-policy inquiries. **No commercial engagement is offered through this plugin or its repository.**
 
 *(Future releases may introduce a commercial layer published under a separate corporate entity — at that point this section will be updated. v0.x.x is open-source-only infrastructure with no commercial channel.)*
 

@@ -1,7 +1,7 @@
 """Build a filing-grade Indian-HC reference.docx with locked Word styles.
 
 Matches the structural conventions of the actual filed Second Appeal pleading
-(a filed matter (case name withheld), an Indian High Court,
+(a filed matter (case name withheld), Bombay High Court,
 2026) supplied by the advocate as the gold standard:
 
 - Body (Normal): TNR 14pt, 1.5 line spacing, justified, 0.5cm first-line indent
@@ -11,12 +11,13 @@ Matches the structural conventions of the actual filed Second Appeal pleading
   I N D E X / S Y N O P S I S / L I S T   O F   A N N E X U R E S): TNR 14pt
   bold + UNDERLINED + centered + letter-spacing
 - Heading 3 (unspaced section headers — SUBSTANTIAL QUESTIONS OF LAW /
-  ACTS & RULES / CITATIONS / MOST RESPECTFULLY SHEWETH): TNR 14pt bold +
-  UNDERLINED + left or centered (per Drafter choice)
-- Title style: TNR 14pt bold centered (for statutory opening line like
-  SECOND APPEAL UNDER SECTION 100 CPC — bold + UNDERLINED)
+  ACTS & RULES / CITATIONS, statutory openings, and accompanying application
+  titles): TNR 14pt bold + UNDERLINED + centered
+- Heading 4 (left-anchored headings — MOST RESPECTFULLY SHEWETH:): TNR 14pt
+  bold + UNDERLINED + left-aligned
+- Title style: TNR 14pt bold + UNDERLINED + centered (matches Heading 3 if used)
 - Tables: tblLayout=fixed; first-row bold centered; explicit cell margins
-- Page numbers: centered at TOP of page (an Indian High Court convention per the
+- Page numbers: centered at TOP of page (Bombay High Court convention per the
   filed pleading — pages numbered at top center, not bottom)
 
 NOTE: Even with tblLayout=fixed locked, pandoc's pipe-table column widths are
@@ -29,7 +30,6 @@ from pathlib import Path
 from docx import Document
 from docx.shared import Pt, Cm, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING
-from docx.enum.table import WD_ALIGN_VERTICAL
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
@@ -103,7 +103,7 @@ def lock_style(style, *, font="Times New Roman", size_pt=14, bold=False,
 def main():
     doc = Document()
 
-    # A4 + an Indian High Court margins
+    # A4 + Bombay High Court margins
     section = doc.sections[0]
     section.page_height = Cm(29.7)
     section.page_width = Cm(21.0)
@@ -141,8 +141,8 @@ def main():
     h2.paragraph_format.first_line_indent = Cm(0)
 
     # Heading 3: unspaced section headers — SUBSTANTIAL QUESTIONS OF LAW,
-    # ACTS & RULES, CITATIONS, MOST RESPECTFULLY SHEWETH, statutory openings
-    # Bold + UNDERLINED + centered (Drafter can override alignment via inline style)
+    # ACTS & RULES, CITATIONS, statutory openings, application titles
+    # Bold + UNDERLINED + centered
     h3 = doc.styles["Heading 3"]
     lock_style(h3, font="Times New Roman", size_pt=14, bold=True,
                underline=True, align=WD_ALIGN_PARAGRAPH.CENTER,
@@ -184,7 +184,7 @@ def main():
     except KeyError:
         pass
 
-    # Page numbers at TOP CENTER (an Indian High Court convention per the
+    # Page numbers at TOP CENTER (Bombay High Court convention per the
     # filed pleading — pages numbered at top, not bottom)
     section = doc.sections[0]
     header = section.header
@@ -208,7 +208,7 @@ def main():
     doc.add_paragraph("IN THE HIGH COURT OF JUDICATURE AT BOMBAY BENCH AT [BENCH CITY].",
                       style="Heading 1")
     doc.add_paragraph("WRIT PETITION NO. _______ OF 2026", style="Heading 1")
-    p = doc.add_paragraph("Style template — pandoc replaces this body. Normal style: TNR 14pt 1.5 spacing justified 0.5cm first-line indent.")
+    doc.add_paragraph("Style template — pandoc replaces this body. Normal style: TNR 14pt 1.5 spacing justified 0.5cm first-line indent.")
     doc.add_paragraph("F A C T S", style="Heading 2")
     doc.add_paragraph("Body inside F A C T S section.")
     doc.add_paragraph("ACTS & RULES", style="Heading 3")

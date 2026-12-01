@@ -1,6 +1,6 @@
 ---
 name: criminal-appeal-draft
-description: Draft a Criminal Appeal before any Indian High Court (bench-specific values sourced from `<case-folder>/bench-config.md`) under Section 374(2) CrPC + Section 415(2) BNSS. Most-validated bench at v0.1.0-alpha is an Indian High Court. Produces .docx containing Main Appeal + Index + Synopsis + List of Annexures + Suspension of Sentence application + Condonation of Delay application (if late), rendered in the user's bench's idiom. Auto-fires on "draft criminal appeal" or "draft cri appeal".
+description: Draft a Criminal Appeal before any Indian High Court (bench-specific values sourced from `<case-folder>/bench-config.md`) under Section 374(2) CrPC + Section 415(2) BNSS. Most-validated bench at v0.1.0-alpha is the Bombay High Court. Produces .docx containing Main Appeal + Index + Synopsis + List of Annexures + Suspension of Sentence application + Condonation of Delay application (if late), rendered in the user's bench's idiom. Auto-fires on "draft criminal appeal" or "draft cri appeal".
 allowed-tools: Read, Write, Edit, Bash, Glob
 ---
 
@@ -17,10 +17,10 @@ case_short_code: APEAL
 hc_taxonomy_match: APEAL
 statutory_opening: |
   CRIMINAL APPEAL UNDER SECTION 374(2) OF CODE OF CRIMINAL PROCEDURE
-  READ WITH SECTION 415 (2) OF THE BHARTIYA NAGARIK SURAKSHA SANHITA, 2023.
+  READ WITH SECTION 415 (2) OF THE BHARATIYA NAGARIK SURAKSHA SANHITA, 2023.
 accompanying_applications:
   - suspension_of_sentence    # always
-  - condonation_of_delay      # only if filed beyond 60-day limitation
+  - condonation_of_delay      # only if filed beyond limitation (Art. 115(b)(i) Limitation Act, 1963: 60 days to HC; 30 days for death sentence u/Art. 115(a); check special-statute exceptions)
 typical_annexure_order:
   - A: Copy of Judgment and Order of conviction (impugned)
   - B (Colly): Copies of depositions of prosecution witnesses
@@ -64,10 +64,10 @@ Format text from: `format-from-user.md` → `condonation_app:` section.
 When the user says "draft criminal appeal" while in a case folder:
 1. Reader runs first → produces `case-facts.md`
 2. Format runs → loads this skill + base + format-from-user.md → produces `format-shell.md`
-3. Drafter → produces `draft-v1.docx`
-4. Verifier → produces `verification-report.md`
-5. Refiner → produces `draft-v2.docx`
-6. Overseer → produces `opposing-notes.md` + `final-draft.docx`
+3. Drafter → produces `draft-v1.docx` (default exit point per `_drafting_common/SKILL.md` §Pipeline-optionality)
+4. Verifier (optional QC) → produces `verification-report.md`
+5. Refiner (optional QC) → produces `draft-v2.docx`
+6. Overseer (optional QC) → produces `opposing-notes.md` + `final-draft.docx`
 
 The user reviews `final-draft.docx` in Word with tracked changes.
 
@@ -76,5 +76,5 @@ The user reviews `final-draft.docx` in Word with tracked changes.
 All rules from `_drafting_common/SKILL.md` apply. In particular:
 - ❌ NEVER assume format language. Always read `format-from-user.md`.
 - ❌ NEVER cite case law from training data. Use "Will be cited at the time of hearing."
-- ❌ NEVER write to palace.
+- ❌ NEVER write to external memory or vault tools.
 - ❌ NEVER delete/rename/overwrite anything in case folder. Only WRITE new files.

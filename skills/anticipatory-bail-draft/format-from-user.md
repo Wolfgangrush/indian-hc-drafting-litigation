@@ -10,7 +10,7 @@ This file is the authoritative format reference for `anticipatory-bail-draft` sk
 ## ① MAIN APPLICATION — exact format pattern
 
 ```
-IN THE HIGH COURT OF JUDICATURE AT BOMBAY, [PLACE] BENCH [PLACE]
+{{bench_config.court_header_line}}
 
 CRIMINAL APPLICATION (ABA) No.             /<YEAR>
 
@@ -21,7 +21,7 @@ APPLICANT:	       <Name> S/o / D/o <Father's Name>
 
 ..VERSUS..
 
-NON-APPLICANT:	 State of Maharashtra,
+NON-APPLICANT:	 State of <State> / Union Territory,
 Through Police Station Officer, Police Station, <PS>, District <D>.
 
 
@@ -102,7 +102,7 @@ DATE:__/__/<YEAR>	                   (<COUNSEL NAME>, Adv.)
 ## ② INDEX
 
 ```
-IN THE HIGH COURT OF JUDICATURE AT BOMBAY, [PLACE] BENCH [PLACE]
+{{bench_config.court_header_line}}
 
 CRIMINAL APPLICATION (ABA) No.             /<YEAR>
 
@@ -111,7 +111,7 @@ APPLICANT:	       <Name>
 
 ..Versus..
 
-NON-APPLICANT: - State of Maharashtra
+NON-APPLICANT: - State of <State> / Union Territory
 
 
 I N D E X
@@ -134,7 +134,7 @@ DATE:__/__/<YEAR>	                   (<COUNSEL NAME>, Adv.)
 ## ③ SYNOPSIS
 
 ```
-IN THE HIGH COURT OF JUDICATURE AT BOMBAY, [PLACE] BENCH [PLACE]
+{{bench_config.court_header_line}}
 
 CRIMINAL APPLICATION (ABA) No.             /<YEAR>
 
@@ -143,7 +143,7 @@ APPLICANT:	       <Name>
 
 ..Versus..
 
-NON-APPLICANT: - State of Maharashtra
+NON-APPLICANT: - State of <State> / Union Territory
 
 
 S Y N O P S I S
@@ -176,14 +176,14 @@ LIST OF ANNEXURES
 
 1. Main Application (Cause Title → Parties → Statutory Opening → Salutation → Substantive narrative → Standard ABA reservations → Hence this application → PRAYER → Counsel block)
 2. Index
-3. List of Annexures
-4. Synopsis
+3. Synopsis
+4. List of Annexures
 
 ## NOTES FOR DRAFTER
 
 - **Parties terminology:** APPLICANT / NON-APPLICANT (not Petitioner/Respondent or Appellant).
-- **Parties separator:** `..VERSUS..` (in main app) and `..Versus..` (in Index/Synopsis/List). Two dots both sides, lowercase variant for sub-pages.
-- **Court header:** "IN THE HIGH COURT OF JUDICATURE AT BOMBAY, [PLACE] BENCH [PLACE]" — note the comma + "[PLACE] BENCH [PLACE]" sequence (different from "BENCH AT [BENCH CITY]" in appeals/WP).
+- **Parties separator:** `..VERSUS..` (in main app) and `..Versus..` (in Index/Synopsis/List). Two dots both sides, lowercase variant for sub-pages (or per `bench_config.parties_separator`).
+- **Court header:** sourced from `{{bench_config.court_header_line}}` (e.g., for Bombay regional benches, note bench-specific Practice Notes).
 - **Statutory opening:** "APPLICATION UNDER SECTION 482 OF BHARATIYA NAGARIK SURAKSHA SANHITA, FOR GRANT OF ANTICIPATORY BAIL" (S.482 BNSS = anticipatory bail, equivalent to S.438 CrPC). Some practitioners cite both; preserve master's choice.
 - **Salutation:** "The applicant above named most humbly and respectfully beg to submits as under:-"
 - **NO separate FACTS / GROUNDS sections.** ABA runs as a continuous narrative without these headings — fact paragraphs and legal arguments interleaved. Distinct from main appeals/petitions.

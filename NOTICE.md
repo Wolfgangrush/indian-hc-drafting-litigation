@@ -14,7 +14,7 @@ This plugin contains the following categories of content, and **only** the follo
 
 (a) **Procedural skeletons** — the structural shape of pleadings prescribed by Indian procedural law (cause title, party block, statutory opening, prelude, facts section header, grounds section header, prayer, verification, counsel block, index, synopsis, list of annexures, accompanying applications).
 
-(b) **Formatting conventions** — Registry-compliant text-formatting conventions of Indian High Courts — heading style, parties separator, salutation phrasing, annexure marker conventions, prayer-opening conventions, counsel block layout, paper size and font conventions, page numbering conventions for annexures. The default values shipped in the plugin reflect High Courts of India conventions sourced from the public an Indian High Court Appellate-Side Rules 1960, Civil Manual, Criminal Manual and Practice Notes; bench-specific values for other High Courts are supplied by the user via the `bench-config.md` file in the user's case folder.
+(b) **Formatting conventions** — Registry-compliant text-formatting conventions of Indian High Courts — heading style, parties separator, salutation phrasing, annexure marker conventions, prayer-opening conventions, counsel block layout, paper size and font conventions, page numbering conventions for annexures. The default values shipped in the plugin reflect Bombay High Court conventions sourced from the public Bombay High Court Appellate-Side Rules 1960, Civil Manual, Criminal Manual and Practice Notes; bench-specific values for other High Courts are supplied by the user via the `bench-config.md` file in the user's case folder.
 
 (c) **Statutory references** — citations to public statutes (Constitution of India, Code of Civil Procedure 1908, Code of Criminal Procedure 1973, Bharatiya Nagarik Suraksha Sanhita 2023, Indian Evidence Act 1872, Bharatiya Sakshya Adhiniyam 2023, Motor Vehicles Act 1988, Hindu Marriage Act 1955, Special Marriage Act 1954, Family Courts Act 1984, Contempt of Courts Act 1971, Limitation Act 1963, and other public enactments).
 
@@ -42,7 +42,7 @@ This plugin does **not** contain any of the following, and has never contained a
 
 (f) **No client list, no chamber list, no associate list, no instructing-counsel list, no opposing-counsel list, no judge-specific intelligence** of any kind.
 
-(g) **No tracking, no telemetry, no analytics, no opt-in error reporting, no login, no account, no cloud sync.** The plugin runs entirely on the user's machine. The plugin author receives no information about who installs the plugin, who uses it, on what cases, with what facts, with what outcomes.
+(g) **No tracking, no telemetry, no analytics, no opt-in error reporting, no login, no account, no cloud sync operated by the Publisher.** The plugin files reside on the user's machine and the plugin author receives no information about who installs the plugin, who uses it, on what cases, with what facts, or with what outcomes. Note, however, that the plugin performs no built-in pseudonymisation: case documents you load are sent to the AI model you use (Claude or Gemini), which sees real names, numbers, and figures; any `[Placeholder]` labels in `case-facts.md` are a drafting aid, NOT a privacy control. If confidentiality requires it, remove or mask client identifiers before loading documents (for example, using the separate `pseudonymisation-gateway` repository manually beforehand).
 
 ---
 

@@ -55,13 +55,13 @@ case_number_format: |
 act_code_line: yes                        # Most HCs require an "ACT CODE-" line after the case number.
                                           # Set to "no" if your bench omits this.
 parties_separator: "///VERSUS///"         # Variations: "...VERSUS...", "///VERSUS///", "vs.", "...vs..."
-                                          # an Indian High Court: prefer "///VERSUS///" for appeals; "...VERSUS..." for applications.
+                                          # Bombay High Court: prefer "///VERSUS///" for appeals; "...VERSUS..." for applications.
 ```
 
 ## Section 4 — Section headers
 
 ```yaml
-section_headers_style: spaced             # an Indian High Court convention: spaced ("F A C T S", "G R O U N D S").
+section_headers_style: spaced             # Bombay High Court convention: spaced ("F A C T S", "G R O U N D S").
                                           # Many other HCs use Title Case bold: "Facts", "Grounds".
                                           # Set "spaced" for Bombay-style, "title-case" for other.
 ```
@@ -82,26 +82,33 @@ prayer_catchall_last_clause: |
 ## Section 6 — Annexure marker convention
 
 ```yaml
-annexure_prefix: "ANNEXURE-"              # an Indian High Court convention. Variations:
+annexure_prefix: "ANNEXURE-"              # Bombay High Court convention. Variations:
                                           # · Delhi HC: "ANNEXURE A-1" (often)
                                           # · Madras HC: "Document No. 1" sometimes, or "Annexure-A"
                                           # · Calcutta HC: "Annexure-A"
                                           # · Supreme Court (separate plugin): "P-1" / "R-1"
+annexure_letter_omissions: []             # Letters omitted from sequence (e.g., ["I"] for Karnataka HC)
+respondent_annexure_prefix: ""            # Separate prefix for Respondent annexures (e.g., "Annexure R/" for P&H HC)
 collective_annexure_suffix: " (Colly)"    # for grouped depositions / documents
 inline_marker_template: |
   ...is annexed herewith and marked as **ANNEXURE-[A/B/C]**
+annexure_column_label: "Annx"             # Column heading used in Index / List of Annexures tables
 ```
 
 ## Section 7 — Counsel block
 
 ```yaml
+counsel_place: "[PLACE]"                  # City / seat printed in counsel block (e.g., "MUMBAI", "NEW DELHI")
 counsel_block_template: |
   [Place]                      ([NAME], Adv.)
   DATE:   .__.YYYY             COUNSEL FOR [APPELLANT/PETITIONER]
                                           # The exact layout varies per bench's Practice Note.
-                                          # an Indian High Court: as above.
+                                          # Bombay High Court: as above.
                                           # Delhi HC: typically includes the advocate's enrolment number.
                                           # Madras HC: similar.
+foot_of_pleading_requirements:
+  - "Counsel name"
+  - "(Optional) Bar Council enrolment number"
 counsel_for_designation_options:
   - "COUNSEL FOR THE PETITIONER"
   - "COUNSEL FOR THE APPLICANT"
@@ -181,7 +188,7 @@ state_court_fees_act_citation: |
 
 2. **Open `bench-config.md` in your editor** and replace every example value with your bench's actual values.
 
-3. **Verify each value against your bench's Practice Notes / Registry directions / Civil Manual.** If unsure, leave the default (which is the an Indian High Court value) and ask the Registry at filing.
+3. **Verify each value against your bench's Practice Notes / Registry directions / Civil Manual.** If unsure, leave the default (which is the Bombay High Court value) and ask the Registry at filing.
 
 4. **Save the file inside your case folder.** The plugin's Format agent reads `<case-folder>/bench-config.md` at run-time.
 

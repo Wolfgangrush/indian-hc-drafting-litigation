@@ -19,7 +19,7 @@ Every `{{bench_config.X}}` placeholder below resolves to a value in the user's `
 
 | Placeholder | Resolves to |
 |---|---|
-| `{{bench_config.court_header}}` | The exact Court header line accepted by the bench's Registry |
+| `{{bench_config.court_header_line}}` | The exact Court header line accepted by the bench's Registry |
 | `{{bench_config.parties_separator}}` | `///VERSUS///` (Bombay), `...VERSUS...` (some HCs / applications), `vs.` (some practices) |
 | `{{bench_config.section_headers_style}}` | `spaced` (Bombay) or `title-case` (most other HCs) |
 | `{{bench_config.salutation_opener}}` | Bench's preferred opener phrase |
@@ -27,12 +27,12 @@ Every `{{bench_config.X}}` placeholder below resolves to a value in the user's `
 | `{{bench_config.annexure_letter_omissions}}` | `[]` (most HCs) or `["I"]` (Karnataka — letter I omitted) |
 | `{{bench_config.respondent_annexure_prefix}}` | `R/` (Punjab & Haryana) or none (most HCs) |
 | `{{bench_config.counsel_place}}` | `[PLACE]` ([Your Bench]), `MUMBAI` (Principal Bench), `NEW DELHI` (Delhi), etc. |
-| `{{bench_config.advocate_block_template}}` | Bench's preferred Counsel/Advocate signature-block layout |
+| `{{bench_config.counsel_block_template}}` | Bench's preferred Counsel/Advocate signature-block layout |
 | `{{bench_config.foot_of_pleading_requirements}}` | e.g., Delhi 2018: advocate name + enrolment + phone + email mandatory at foot |
 | `{{bench_config.paper_size}}` | `A4` (most) / `Legal` (some Original Side practices) |
 | `{{bench_config.line_spacing}}` | `1.5` (most), `2.0` (Delhi 2018, Punjab & Haryana, double-spacing benches) |
 | `{{bench_config.font_size_body}}` | `14` (most), `12` (some State Manuals) |
-| `{{bench_config.margins}}` | bench-specific margin block |
+| `{{bench_config.left_margin_cm}}` / `right_margin_cm` / `top_margin_cm` / `bottom_margin_cm` | bench-specific margin dimensions (in cm) |
 
 ## THE OUTPUT UNIT
 
@@ -67,7 +67,7 @@ For every case type, the final output is a SINGLE `.docx` file containing all se
 
 ## MARKDOWN HEADING DISCIPLINE (load-bearing — Drafter must follow)
 
-The Drafter writes Markdown. Pandoc converts the Markdown to `.docx` using the **`reference.docx` shipped at `${CLAUDE_PLUGIN_ROOT}/skills/_hc_pleading_base/reference.docx`**, which has locked Word styles matching the **filing-grade an Indian High Court convention** (extracted from an actual filed Second Appeal pleading and validated by the author):
+The Drafter writes Markdown. Pandoc converts the Markdown to `.docx` using the **`reference.docx` shipped at `${CLAUDE_PLUGIN_ROOT}/skills/_hc_pleading_base/reference.docx`**, which has locked Word styles matching the **filing-grade Bombay High Court convention** (extracted from an actual filed Second Appeal pleading and validated by the author):
 
 - **Body (Normal)** — TNR 14pt, 1.5 line spacing, justified, 0.5cm first-line indent
 - **Heading 1** — TNR 14pt **bold + centered** (NOT underlined) — for the Court header line and the case-number line
@@ -115,11 +115,11 @@ The fix script walks every table and forces the column-width profile that matche
 ## ① MAIN PLEADING — UNIVERSAL TEMPLATE (bench-config-substituted; Markdown-heading-disciplined)
 
 ```markdown
-# {{bench_config.court_header}}
+# {{bench_config.court_header_line}}
 
 # [CASE TYPE LINE] NO._______/[YEAR]
 
-{{bench_config.act_code_line_if_applicable}}
+[ACT CODE - (include if bench_config.act_code_line is yes; omit if no)]
 
 (In the matter of [case-specific descriptor — e.g., "challenging the judgment dated <date> passed by <lower court> in <case no>…"])
 
@@ -137,27 +137,27 @@ Residing at <address>.
 1. <Respondent 1>
 2. <Other respondents if any>
 
-# [STATUTORY OPENING — case-type-specific. Fill from extending skill.]
+### [STATUTORY OPENING — case-type-specific. Fill from extending skill.]
 
 {{bench_config.salutation_opener}}
 
 [Opening fact paragraph: nature of the matter being challenged or the relief sought, with date(s) and authority being impugned. Include inline annexure marker for the impugned order: "…is annexed herewith and marked as **{{bench_config.annexure_prefix}}A**."]
 
-## {{bench_config.section_header.facts}}
+## [FACTS heading per bench_config.section_headers_style: "F A C T S" if spaced, "Facts" if title-case]
 
-1. The [Petitioner/Appellant] is a bonafide citizen of India and a permanent resident of the above-mentioned address.
+**1.**    The [Petitioner/Appellant] is a bonafide citizen of India and a permanent resident of the above-mentioned address.
 
-2. [Chronological narrative paragraphs. Every documentary fact gets an inline annexure marker (`{{bench_config.annexure_prefix}}A, B, C, …` observing `{{bench_config.annexure_letter_omissions}}` — Karnataka HC omits letter I). Each paragraph numbered.]
+**2.**    [Chronological narrative paragraphs. Every documentary fact gets an inline annexure marker (`{{bench_config.annexure_prefix}}A, B, C, …` observing `{{bench_config.annexure_letter_omissions}}` — Karnataka HC omits letter I). Each paragraph numbered.]
 
-3. [Defence / petitioner's version, where applicable.]
+**3.**    [Defence / petitioner's version, where applicable.]
 
-4. By the impugned [order/judgment] dated <date>, the learned [court] in <case-no> [the disposition]. The [Petitioner/Appellant] is filing the present [petition/memo of appeal] on the following grounds, without prejudice to each other.
+**4.**    By the impugned [order/judgment] dated <date>, the learned [court] in <case-no> [the disposition]. The [Petitioner/Appellant] is filing the present [petition/memo of appeal] on the following grounds, without prejudice to each other.
 
-## {{bench_config.section_header.grounds}}
+## [GROUNDS heading per bench_config.section_headers_style: "G R O U N D S" if spaced, "Grounds" if title-case]
 
 I. **[Ground heading]** — [The learned Court erred in law and facts of the case and failed to appreciate the evidence in proper perspective and wrongly [convicted/dismissed/granted/rejected]…]
 
-II. **[Ground heading]** — [Additional grounds — case-type-specific structure. Each ground = one paragraph. Anchor to precedent paragraph numbers ONLY for precedents whose PDFs are supplied in `<case-folder>/law-pdfs/`.]
+II. **[Ground heading]** — [Additional grounds — case-type-specific structure. Each ground = one paragraph. Anchor to precedent paragraph numbers ONLY for precedents whose PDFs are supplied in `<case-folder>/laws/`.]
 
 III. **[Ground heading]** — [That the order is illegal, erroneous and liable to be set aside.]
 
@@ -165,7 +165,7 @@ IV. **Reservation** — That the [Petitioner/Appellant] reserves [the] right to 
 
 V. **Limitation and absence of parallel remedy** — That the present [petition/appeal] is filed within limitation and the impugned [order/judgment] has not been challenged before the Hon'ble Supreme Court of India or this Hon'ble High Court at any earlier time.
 
-## {{bench_config.section_header.prayer}}
+## [PRAYER heading per bench_config.section_headers_style: "P R A Y E R" if spaced, "Prayer" if title-case]
 
 {{bench_config.prayer_opener}}
 
@@ -185,7 +185,7 @@ V. **Limitation and absence of parallel remedy** — That the present [petition/
 ```markdown
 \newpage
 
-# {{bench_config.court_header}}
+# {{bench_config.court_header_line}}
 
 # [CASE TYPE] NO._______/[YEAR]
 
@@ -195,7 +195,7 @@ V. **Limitation and absence of parallel remedy** — That the present [petition/
 
 **[Respondent short name + "& Ors."]**
 
-## {{bench_config.section_header.index}}
+## [INDEX heading per bench_config.section_headers_style: "I N D E X" if spaced, "Index" if title-case]
 
 | Sr.No | {{bench_config.annexure_column_label}} | Particulars                                        | Date | Pgs |
 |:-----:|:----:|:---------------------------------------------------|:----:|:---:|
@@ -213,7 +213,7 @@ V. **Limitation and absence of parallel remedy** — That the present [petition/
 ```markdown
 \newpage
 
-# {{bench_config.court_header}}
+# {{bench_config.court_header_line}}
 
 # [CASE TYPE] NO._______/[YEAR]
 
@@ -223,7 +223,7 @@ V. **Limitation and absence of parallel remedy** — That the present [petition/
 
 **[Respondent short name + "& Ors."]**
 
-## {{bench_config.section_header.synopsis}}
+## [SYNOPSIS heading per bench_config.section_headers_style: "S Y N O P S I S" if spaced, "Synopsis" if title-case]
 
 | Date | Event |
 |:----:|:------|
@@ -255,7 +255,7 @@ Will be cited at the time of hearing with the permission of this Hon'ble Court.
 ```markdown
 \newpage
 
-# {{bench_config.court_header}}
+# {{bench_config.court_header_line}}
 
 # [CASE TYPE] NO._______/[YEAR]
 
@@ -265,7 +265,7 @@ Will be cited at the time of hearing with the permission of this Hon'ble Court.
 
 **[Respondent short name + "& Ors."]**
 
-## {{bench_config.section_header.list_of_annexures}}
+## [LIST OF ANNEXURES heading per bench_config.section_headers_style: "L I S T   O F   A N N E X U R E S" if spaced, "List of Annexures" if title-case]
 
 | Sr.No | {{bench_config.annexure_column_label}} | Particulars                       | Date | Pgs |
 |:-----:|:----:|:----------------------------------|:----:|:---:|
@@ -333,10 +333,10 @@ Validated bench-config exemplars in `${CLAUDE_PLUGIN_ROOT}/bench-config/exemplar
 
 | Exemplar | Validation depth | Source |
 |---|---|---|
-| `bombay-hc.md` | Researched · awaiting Registry validation | an Indian High Court AS Rules 1960, an Indian High Court bench Practice Notes |
-| `bombay-hc-principal-mumbai.md` | Bench-config supported | an Indian High Court AS + OS Rules, Principal-Bench Practice Notes |
-| `bombay-hc-aurangabad.md` | Bench-config supported | an Indian High Court AS Rules + Aurangabad Bench Practice |
-| `bombay-hc-goa.md` | Bench-config supported | an Indian High Court AS Rules + Goa Bench Practice |
+| `bombay-hc.md` | Researched · awaiting Registry validation | Bombay HC AS Rules 1960, Bombay HC bench Practice Notes |
+| `bombay-hc-principal-mumbai.md` | Bench-config supported | Bombay HC AS + OS Rules, Principal-Bench Practice Notes |
+| `bombay-hc-aurangabad.md` | Bench-config supported | Bombay HC AS Rules + Aurangabad Bench Practice |
+| `bombay-hc-goa.md` | Bench-config supported | Bombay HC AS Rules + Goa Bench Practice |
 | `delhi-hc.md` | Researched · awaiting Registry validation | Delhi HC (Original Side) Rules 2018 |
 | `karnataka-hc.md` | Researched · awaiting Registry validation | Karnataka HC Rules 1959, Writ Proceedings Rules 1977 |
 | `madras-hc.md` | Researched · awaiting Registry validation | Madras HC Original Side Rules 1956, Appellate Side Rules |
@@ -371,4 +371,4 @@ Validated bench-config exemplars in `${CLAUDE_PLUGIN_ROOT}/bench-config/exemplar
 - `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md` — rules and constraints (bench-config-driven)
 - `${CLAUDE_PLUGIN_ROOT}/bench-config/exemplars/<hc-name>.md` — bench-config exemplars per HC
 - `${CLAUDE_PLUGIN_ROOT}/bench-config/bench-config-template.md` — empty template for benches not yet exemplified
-- `${CLAUDE_PLUGIN_ROOT}/agents/<agent>.md` — agent role definitions; Format agent reads bench-config and substitutes placeholders at run-time
+- `${CLAUDE_PLUGIN_ROOT}/agents/<agent>/<agent>.md` — agent role definitions; Format agent reads bench-config and substitutes placeholders at run-time

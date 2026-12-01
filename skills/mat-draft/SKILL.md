@@ -1,6 +1,6 @@
 ---
 name: mat-draft
-description: Draft a State Administrative Tribunal Original Application (e.g., Maharashtra Administrative Tribunal "MAT", Karnataka Administrative Tribunal "KAT", Gujarat Administrative Tribunal "GAT", etc., as established under the Administrative Tribunals Act 1985) or a Writ Petition before any Indian High Court challenging an Administrative Tribunal order (bench-specific values sourced from `<case-folder>/bench-config.md`). Most-validated configuration at v0.1.0-alpha is an Indian High Court + Maharashtra Administrative Tribunal. Produces a .docx with Main Petition + Index + Synopsis + List of Annexures, rendered in the user's bench's idiom. Auto-fires on "draft MAT OA", "draft administrative tribunal", "draft KAT OA", or similar State-tribunal trigger phrases.
+description: Draft a State Administrative Tribunal Original Application (e.g., Maharashtra Administrative Tribunal "MAT", Karnataka Administrative Tribunal "KAT", Gujarat Administrative Tribunal "GAT", etc., as established under the Administrative Tribunals Act 1985) or a Writ Petition before any Indian High Court challenging an Administrative Tribunal order (bench-specific values sourced from `<case-folder>/bench-config.md`). Most-validated configuration at v0.1.0-alpha is the Bombay High Court + Maharashtra Administrative Tribunal. Produces a .docx with Main Petition + Index + Synopsis + List of Annexures, rendered in the user's bench's idiom. Auto-fires on "draft MAT OA", "draft administrative tribunal", "draft KAT OA", or similar State-tribunal trigger phrases.
 allowed-tools: Read, Write, Edit, Bash, Glob
 ---
 
@@ -18,8 +18,8 @@ hc_taxonomy_match: WP
 statutory_opening: |
   PETITION UNDER ARTICLE 226 / 227 OF THE CONSTITUTION OF INDIA
   CHALLENGING THE JUDGMENT AND ORDER PASSED BY THE LEARNED
-  MAHARASHTRA ADMINISTRATIVE TRIBUNAL UNDER THE ADMINISTRATIVE
-  TRIBUNALS ACT, 1985.
+  [STATE ADMINISTRATIVE TRIBUNAL (e.g., MAT / KAT / GAT)] UNDER THE
+  ADMINISTRATIVE TRIBUNALS ACT, 1985.
 accompanying_applications:
   - stay_application        # often filed alongside
 typical_annexure_order:
@@ -56,7 +56,7 @@ The Drafter agent draws the actual grounds from `case-facts.md`. Do not assume f
 
 ```
 a.  Quash and set aside the Judgment and Order dated <date>
-    passed by the learned Maharashtra Administrative Tribunal,
+    passed by the learned [State Administrative Tribunal],
     <Bench>, in O.A. No. ___/____;
 
 b.  Allow the Original Application filed before MAT and grant

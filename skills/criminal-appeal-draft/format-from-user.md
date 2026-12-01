@@ -11,7 +11,7 @@ an earlier draft of this format was an earlier example showing how facts shape t
 ## ① MAIN APPEAL — exact format pattern
 
 ```
-IN THE HIGH COURT OF JUDICATURE AT BOMBAY BENCH AT [BENCH CITY].
+{{bench_config.court_header_line}}
 
 CRIMINAL APPEAL NO._______/<YEAR>
 
@@ -24,12 +24,12 @@ Aged about <age> years, Occ.: <occupation>, R/o. <address>
 ...VERSUS…
 
 
-RESPONDENT	:	State of Maharashtra,
+RESPONDENT	:	State of <State> / Union Territory,
 		Through Police Station, <PS name>, Tahsil <T>, District. <D>.
 
 
 CRIMINAL APPEAL UNDER SECTION 374(2) OF CODE OF CRIMINAL PROCEDURE
-READ WITH SECTION 415 (2) OF THE BHARTIYA NAGARIK SURAKSHA SANHITA, 2023.
+READ WITH SECTION 415 (2) OF THE BHARATIYA NAGARIK SURAKSHA SANHITA, 2023.
 
 
 	Being aggrieved by the Judgment and order dated <date> passed by the learned <lower-court designation> in <case-no> thereby, sentencing and convicting the appellants by passing following Operative Order: -
@@ -67,30 +67,30 @@ F A C T S
 
 	The prosecution case in nutshell is as under: -
 
-  •	[Chronological narrative paragraph 1 — establishing the parties and date/place context.]
+**1.**    [Chronological narrative paragraph 1 — establishing the parties and date/place context.]
 
-  •	[Continued narrative — alleged events, with dates. Each paragraph one event.]
+**2.**    [Continued narrative — alleged events, with dates. Each paragraph one event.]
 
-  •	[Inline annexure markers for documentary evidence within narrative: "the gist of the Chargesheet in <case-no> is marked and annexed herewith as ANNEXURE-A" etc.]
+**3.**    [Inline annexure markers for documentary evidence within narrative: "the gist of the Chargesheet in <case-no> is marked and annexed herewith as ANNEXURE-C" etc.]
 
-  •	[Witness list paragraph — "The prosecution examined <N> witnesses in support of its case, including PW-1 (Victim), PW-2 (Father)..."]
+**4.**    [Witness list paragraph — "The prosecution examined <N> witnesses in support of its case, including PW-1 (Victim), PW-2 (Father)..."]
 
-  •	[Defense paragraph — "The Appellant's defence, raised under Section 313 Cr.P.C. and through cross-examination, was of total denial and false implication due to <reason>."]
+**5.**    [Defense paragraph — "The Appellant's defence, raised under Section 313 Cr.P.C. and through cross-examination, was of total denial and false implication due to <reason>."]
 
-  •	By the impugned Judgment and Order dated <date>, the learned Trial Court <action — e.g., "acquitted the Appellant of Section <s> IPC but convicted him for the attempt to commit aggravated penetrative sexual assault under Section <s> r/w Section 511 IPC and related offences, relying primarily on the oral testimony of the child witnesses despite the absence of medical corroboration."> [case-specific summary]
+**6.**    By the impugned Judgment and Order dated <date>, the learned Trial Court <action — e.g., "acquitted the Appellant of Section <s> IPC but convicted him for the attempt to commit aggravated penetrative sexual assault under Section <s> r/w Section 511 IPC and related offences, relying primarily on the oral testimony of the child witnesses despite the absence of medical corroboration."> [case-specific summary]
 
 
 G R O U N D S
 
-  •	The learned Special Court erred in law and facts of the case and failed to appreciate the evidence in proper perspective and wrongly convicted the appellant in absence of substantial evidence.
+**1.**    The learned Special Court erred in law and facts of the case and failed to appreciate the evidence in proper perspective and wrongly convicted the appellant in absence of substantial evidence.
 
-  •	[Substantive case-specific grounds — each as a numbered/bulleted paragraph of substantial prose. Each ground:
+**2.**    [Substantive case-specific grounds — each as a numbered paragraph of substantial prose. Each ground:
      - identifies the trial court's specific error
      - explains why it's an error (legal principle + how facts deviate)
      - cites the consequence
      - references specific PW numbers, paragraph numbers from impugned judgment, or annexures]
 
-  •	[Standard ground variants seen in master:
+**3.**    [Standard ground variants seen in master:
      - "failed to appreciate the fatal admission regarding <issue>"
      - "ingredients of Section <s> were not made out"
      - "failed to appreciate the lack of Independent Witnesses"
@@ -101,11 +101,11 @@ G R O U N D S
      - "Sentence imposed is harsh and disproportionate"
      - "failed to appreciate that the defence has been able to rebut statutory presumption"]
 
-  •	That the judgment of conviction passed by the learned trial Court is illegal, erroneous and liable to be set aside.
+**4.**    That the judgment of conviction passed by the learned trial Court is illegal, erroneous and liable to be set aside.
 
-  •	That the appellants reserve its rights to raise additional grounds challenging the order of conviction during the course of hearing.
+**5.**    That the appellants reserve its rights to raise additional grounds challenging the order of conviction during the course of hearing.
 
-  •	That, the appellants have filed instant criminal appeal within limitation and has not challenged the impugned judgment and order before the Hon'ble Supreme Court of India or this Hon'ble High Court at any time earlier.
+**6.**    That, the appellants have filed instant criminal appeal within limitation and has not challenged the impugned judgment and order before the Hon'ble Supreme Court of India or this Hon'ble High Court at any time earlier.
 
 
 PRAYER-
@@ -138,7 +138,7 @@ Notes on Limitation:
 ## ② INDEX — the master Criminal Appeal format
 
 ```
-IN THE HIGH COURT OF JUDICATURE AT BOMBAY BENCH AT [BENCH CITY].
+{{bench_config.court_header_line}}
 
 CRIMINAL APPEAL NO._______/<YEAR>
 
@@ -146,7 +146,7 @@ APPELLANT
 <Name>
 …VERSUS…
 RESPONDENT
-State of Maharashtra
+State of <State> / Union Territory
 
 
 I N D E X
@@ -156,7 +156,7 @@ I N D E X
 | 2.    |          | Appeal u/s. 374(2) of Cr.P.C. read with Section 415 of BNSS, 2023. |      |     |
 | 3.    |          | List of Annexures.                                         |      |     |
 | 4.    | A        | Copy of Judgment and order ... in <case-no>.               | <dt> |     |
-| 6.    | B (Colly)| Copy of deposition of all <N> witnesses.                   |      |     |
+| 5.    | B (Colly)| Copy of deposition of all <N> witnesses.                   |      |     |
 
 
 [PLACE]		                   (<COUNSEL NAME>, Adv.)
@@ -166,7 +166,7 @@ DATE:   .__.<YEAR>                      COUNSEL FOR APPELLANT
 ## ③ SYNOPSIS — the master Criminal Appeal format
 
 ```
-IN THE HIGH COURT OF JUDICATURE AT BOMBAY BENCH AT [BENCH CITY].
+{{bench_config.court_header_line}}
 
 CRIMINAL APPEAL NO._______/<YEAR>
 
@@ -174,7 +174,7 @@ APPELLANT
 <Name>
 …VERSUS…
 RESPONDENT
-State of Maharashtra
+State of <State> / Union Territory
 
 
 S Y N O P S I S
@@ -201,9 +201,9 @@ POINT TO BE CONSIDERED:
 As raised in the Memo of Appeal.
 
 ACTS & RULES:
-Criminal Procedure Code.
-Indian Penal Code
-<other statutes — POCSO Act, NDPS, etc — case-specific>
+- Pre-1 July 2024 / continuing proceedings: Code of Criminal Procedure, 1973; Indian Penal Code, 1860; Indian Evidence Act, 1872
+- Post-1 July 2024 proceedings: Bharatiya Nagarik Suraksha Sanhita, 2023; Bharatiya Nyaya Sanhita, 2023; Bharatiya Sakshya Adhiniyam, 2023
+- <other statutes — POCSO Act, NDPS, etc. — case-specific>
 
 CITATIONS:
 Will be cited at the time of hearing with the permission of this Hon'ble Court.
@@ -237,7 +237,7 @@ Aged about <age> years, Occ.: <occupation>, R/o. <address>
 
 ...VERSUS…
 
-RESPONDENT	:	State of Maharashtra,
+RESPONDENT	:	State of <State> / Union Territory,
 		Through Police Station, <PS>, Tahsil <T>, District. <D>.
 
 
@@ -299,7 +299,7 @@ APPLICATION UNDER SECTION 5 OF LIMITATION ACT FOR CONDONATION OF DELAY OF _____ 
 
   •	It is submitted that the judgment in <case-no> was delivered on <date>. It is submitted that, the appellant is in jail. <Case-specific reason for delay — typically: family illiteracy, financial hardship, mental trauma post-conviction, advocate availability, legal aid pursuit, etc.>
 
-  •	It is submitted that, the appeal was to be filed before this Hon'ble Court within 60 days of the passing of the judgment of conviction. <Case-specific facts about who pursued the matter and why delay occurred.>
+  •	It is submitted that, the appeal was to be filed before this Hon'ble Court within the limitation period under Article 115(b)(i) of the Schedule to the Limitation Act, 1963 (60 days to the High Court; 30 days for a sentence of death under Article 115(a), subject to any special-statute period). <Case-specific facts about who pursued the matter and why delay occurred.>
 
   •	That, considering the position of appellant and his family it is most humbly prayed that this Hon'ble Court may kindly be pleased to condone the delay of               days in filing appeal against the conviction dated <date>.
 
@@ -336,12 +336,12 @@ Note: The Appellant is in jail therefore his affidavit may kindly be dispensed w
 5. Suspension of Sentence Application (always)
 6. Condonation of Delay Application (only if filed late)
 
-Each section starts with cause title repeated. Page-break between sections.
+Each section starts with cause title repeated. Page-break between sections. (Note: Criminal Appeal chambers commonly place Index → Synopsis before Main Appeal; if using `_hc_pleading_base`'s default `Main → Index → Synopsis → List of Annexures`, adjust here.)
 
 ## NOTES FOR DRAFTER
 
-- **Parties separator:** `...VERSUS…` (three dots, all caps "VERSUS", em-dash style). Master uses this style throughout.
-- **Court header:** "IN THE HIGH COURT OF JUDICATURE AT BOMBAY BENCH AT [BENCH CITY]." (period at end).
+- **Parties separator:** `...VERSUS…` (three dots, all caps "VERSUS", em-dash style, or per `bench_config.parties_separator`).
+- **Court header:** sourced from `{{bench_config.court_header_line}}`.
 - **Counsel block:** counsel name in parens BEFORE "COUNSEL FOR APPELLANT" line.
 - **Operative Order Recital is repeated** in main appeal + Suspension app + Condonation app — copy verbatim across all three.
 - **Inline annexure markers:** ALWAYS bold-able and uppercase: ANNEXURE-A, ANNEXURE-B (Colly), etc.
@@ -352,4 +352,4 @@ Each section starts with cause title repeated. Page-break between sections.
   3. "filed within limitation, not approached SC or this HC earlier"
 - **Standard prayer always includes:** (a) primary relief specific to appeal + (b) catchall "Grant any other relief deems fit just and proper..."
 - **POCSO-specific clauses** appear in operative order recital where the impugned conviction is under POCSO Act — preserve verbatim from impugned order.
-- **Notes on Limitation block** appears only when appeal is filed beyond 60-day limitation. Format above.
+- **Notes on Limitation block** appears only when appeal is filed beyond the applicable limitation period (Article 115(b)(i) Limitation Act, 1963 = 60 days to HC; Article 115(a) = 30 days for death sentence; verify any special-statute exception). Format above.

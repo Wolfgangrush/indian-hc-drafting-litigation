@@ -30,12 +30,12 @@ Plain-language formatting reference for `indian-hc-drafting`. Any advocate can a
 
 ## Page numbers
 
-- Centred at bottom of page
+- Centred at top of page (TOP CENTER, per the shipped `reference.docx`; override in `<case-folder>/reference.docx` if your bench prefers bottom center)
 - Continuous pagination from main pleading through accompanying applications and annexures
 
 ## Section headers
 
-- **an Indian High Court (all benches):** spaced — `F A C T S`, `G R O U N D S`, `S Y N O P S I S`, `I N D E X`
+- **Bombay High Court (all benches):** spaced — `F A C T S`, `G R O U N D S`, `S Y N O P S I S`, `I N D E X`
 - **Most other HCs:** Title Case bold — `Facts`, `Grounds`, `Synopsis`, `Index`
 - Per `bench-config.md` Section 4
 
@@ -48,7 +48,7 @@ Plain-language formatting reference for `indian-hc-drafting`. Any advocate can a
 ## Annexure marker
 
 - Inline marker in Facts — `bench-config.md` Section 6 (`annexure_prefix`)
-  - an Indian High Court: `ANNEXURE-A, B, C, ...`
+  - Bombay High Court: `ANNEXURE-A, B, C, ...`
   - Punjab & Haryana HC: `Annexure P/1, P/2, ...` (petitioner) / `Annexure R/1, R/2, ...` (respondent)
   - Karnataka HC: `Annexure-A, B, C, D, E, F, G, H, J, K, ...` (letter I **omitted** per Writ Proceedings Rules 1977)
   - Kerala HC: `Exhibit P1, P2, ...` (default) or `Annexure-A, B, ...`
@@ -80,7 +80,7 @@ Plain-language formatting reference for `indian-hc-drafting`. Any advocate can a
 1. **Page setup:** Layout → Margins → Custom: left 4 cm, top/bottom/right 2.5 cm; Paper size: A4
 2. **Body style:** Home → Styles → Normal → Modify → Font: Times New Roman 14 pt; Line spacing: 1.5 lines (or 2.0 for Delhi/P&H)
 3. **Heading styles:** Heading 1 / 2 / 3 → Modify → Font: Times New Roman 14 pt bold
-4. **Page numbers:** Insert → Page Number → Bottom of page → centred
+4. **Page numbers:** Insert → Page Number → Top of page → centred (TOP CENTER, matching `reference.docx`)
 
 ---
 

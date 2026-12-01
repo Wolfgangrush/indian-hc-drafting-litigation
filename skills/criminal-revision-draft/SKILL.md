@@ -1,6 +1,6 @@
 ---
 name: criminal-revision-draft
-description: Draft a Criminal Revision Application before any Indian High Court (bench-specific values sourced from `<case-folder>/bench-config.md`) under Section 442 BNSS / Sections 397 + 401 CrPC. Used to challenge non-interlocutory orders of subordinate criminal courts. Most-validated bench at v0.1.0-alpha is an Indian High Court. Produces .docx with Main Application + Index + Synopsis + List of Annexures + (optional) Stay Application, rendered in the user's bench's idiom. Auto-fires on "draft revision" or "draft criminal revision" or "draft CRA".
+description: Draft a Criminal Revision Application before any Indian High Court (bench-specific values sourced from `<case-folder>/bench-config.md`) under Section 442 BNSS / Sections 397 + 401 CrPC. Used to challenge non-interlocutory orders of subordinate criminal courts. Most-validated bench at v0.1.0-alpha is the Bombay High Court. Produces .docx with Main Application + Index + Synopsis + List of Annexures + (optional) Stay Application, rendered in the user's bench's idiom. Auto-fires on "draft revision" or "draft criminal revision" or "draft CRA".
 allowed-tools: Read, Write, Edit, Bash, Glob
 ---
 
@@ -27,7 +27,7 @@ accompanying_applications:
 typical_annexure_order:
   - A: Copy of impugned order being challenged
   - B: Copy of related documents (chargesheet gist, depositions of relevant witnesses)
-  - C-I: Subsequent documents establishing the chain of events leading to the impugned order
+  - C onward: Subsequent documents establishing the chain of events leading to the impugned order (observing `bench_config.annexure_letter_omissions` — e.g., Karnataka HC omits letter `I` and skips from `H` to `J`)
 ```
 
 ## Format reference
@@ -39,5 +39,5 @@ Master source: the user-supplied master Criminal Revision template (Drafts/ fold
 ## Hard rules
 
 All rules from `_drafting_common/SKILL.md` apply. Additionally:
-- ❌ NEVER cite case law beyond what's verified (Bhajan Lal etc.) without user-supplied PDF.
+- ❌ NEVER cite case law without a user-supplied PDF and entry in `<case-folder>/citations.md`.
 - ✅ Revision is supervisory — grounds focus on jurisdictional errors, not factual reappreciation. Drafter should structure grounds accordingly.

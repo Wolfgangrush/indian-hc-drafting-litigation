@@ -1,6 +1,6 @@
 ---
 name: second-appeal-draft
-description: Draft a Second Appeal (Civil) before any Indian High Court (bench-specific values sourced from `<case-folder>/bench-config.md`) under Section 100 CPC. Substantial question of law is the gateway requirement. Most-validated bench at v0.1.0-alpha is an Indian High Court. Produces .docx with Main Appeal + Index + Synopsis + List of Annexures + (optional) Stay Application, rendered in the user's bench's idiom. Auto-fires on "draft second appeal" or "draft SA".
+description: Draft a Second Appeal (Civil) before any Indian High Court (bench-specific values sourced from `<case-folder>/bench-config.md`) under Section 100 CPC. Substantial question of law is the gateway requirement. Most-validated bench at v0.1.0-alpha is the Bombay High Court. Produces .docx with Main Appeal + Index + Synopsis + List of Annexures + (optional) Stay Application, rendered in the user's bench's idiom. Auto-fires on "draft second appeal" or "draft SA".
 allowed-tools: Read, Write, Edit, Bash, Glob
 ---
 
@@ -35,4 +35,4 @@ substantial_question_of_law: REQUIRED   # SA is not maintainable without substan
 ## Hard rules
 
 All rules from `_drafting_common/SKILL.md` apply. Additionally:
-- ❌ NEVER draft a Second Appeal without a clearly articulated substantial question of law. If facts don't support one, halt and halt and ask the user.
+- ❌ NEVER draft a Second Appeal without a clearly articulated substantial question of law. If facts don't support one, halt and ask the user.

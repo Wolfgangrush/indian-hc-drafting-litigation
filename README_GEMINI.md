@@ -20,7 +20,7 @@ indian-hc-drafting/
 │   ├── verifier/verifier.md
 │   ├── refiner/refiner.md
 │   └── overseer/overseer.md
-├── skills/ (15 case-type templates + 2 base skills)                   ← case-type templates (unchanged)
+├── skills/ (13 case-type skills + 2 base skills)                   ← case-type templates (unchanged)
 ├── .gemini/                         ← NEW · Gemini CLI commands
 │   └── commands/
 │       ├── reader.toml
@@ -107,11 +107,12 @@ Should produce `<case-folder>/case-facts.md` with annexure mapping + missing-law
 | What you are running | Where your data goes |
 |---|---|
 | The pipeline TOMLs + agent specs + your case folder | **Your laptop only.** Plain files on disk. |
-| **What Gemini sees** (case documents you let it read · your prompts) | **Google's Gemini servers.** Paid tier: NOT used for training. Free tier: MAY be used for training. |
+| **What the AI model sees** (case documents you let it read · your prompts) | **The AI model you use (Claude or Gemini) receives the loaded case documents and sees real names, numbers, and figures.** Paid Gemini tier: Google states NOT used for training. Free Gemini tier: MAY be used for training. Any `[Placeholder]` labels in `case-facts.md` are a drafting aid, NOT a privacy control. |
 
 **Decision rule for client data:**
 
-- ✅ **Local Ollama** (use the bundled `ailawfirm-india` CLI with `"ai_provider": "ollama"`) → real client matters under BCI Rule 17
+- ✅ **Remove or mask client identifiers beforehand** if confidentiality requires it (you can optionally use the separate [pseudonymisation-gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) repository manually before loading documents)
+- ✅ **Local Ollama** (configured independently in your environment) → real client matters under BCI Rule 17
 - ✅ **Gemini paid tier** → drafting templates, study, mock matters, public-record matters with client consent
 - ❌ **Gemini free tier** → never for any client work
 - ❌ **Any cloud LLM** for client data without client consent + DPA → breach of BCI Rule 17 + Advocates Act §35

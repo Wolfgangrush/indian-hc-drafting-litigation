@@ -47,14 +47,35 @@ if [ ! -f "$INPUT_MD" ]; then
     exit 2
 fi
 
-# Step 1 — pandoc → .docx with locked Word styles
+# Step 1 — check prerequisites
+if ! command -v pandoc >/dev/null 2>&1; then
+    echo "ERROR: pandoc is required but was not found on PATH." >&2
+    exit 3
+fi
+
+PYTHON_BIN=""
+if command -v python3 >/dev/null 2>&1; then
+    PYTHON_BIN="python3"
+elif command -v python >/dev/null 2>&1; then
+    PYTHON_BIN="python"
+else
+    echo "ERROR: python3 (or python) with python-docx is required." >&2
+    exit 3
+fi
+
+if ! "$PYTHON_BIN" -c "import docx" >/dev/null 2>&1; then
+    echo "ERROR: python-docx is required (pip install -r requirements.txt)." >&2
+    exit 3
+fi
+
+# Step 2 — pandoc → .docx with locked Word styles
 pandoc "$INPUT_MD" -o "$OUTPUT_DOCX" \
     --reference-doc="$REF_DOCX" \
     --from=markdown+pipe_tables+raw_tex
 
-# Step 2 — force table column widths
+# Step 3 — force table column widths
 if [ -f "$SCRIPT_DIR/fix_docx_tables.py" ]; then
-    python3 "$SCRIPT_DIR/fix_docx_tables.py" "$OUTPUT_DOCX"
+    "$PYTHON_BIN" "$SCRIPT_DIR/fix_docx_tables.py" "$OUTPUT_DOCX"
 fi
 
 echo "OK · paired $INPUT_MD → $OUTPUT_DOCX"

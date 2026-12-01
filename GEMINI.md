@@ -36,8 +36,8 @@ The advocate's client data (real names, Aadhaar, PAN, GSTIN, case facts) is priv
 - **Gemini FREE tier** — prompts MAY be used for training. **NEVER for client matters.**
 - When the case folder contains real names + IDs, flag once at start: *"Gemini paid tier or local Ollama mandatory for this matter under BCI Rule 17."*
 
-### Rule 5 — No Real Names in Reasoning Output
-In your audit log + intermediate files (case-facts.md, format-shell.md, verification-report.md), use [PARTY_1] / [ADDRESS_1] / [ID_1] placeholders. The final .docx may carry real names because the advocate signs it.
+### Rule 5 — Placeholder Labels in Intermediate Output (Drafting Aid Only)
+Using `[PARTY_1]` / `[ADDRESS_1]` / `[ID_1]` `[Placeholder]` labels in `case-facts.md` and intermediate files is a **drafting aid, NOT a privacy control**. The case documents you load are still sent to the AI model you use (Claude or Gemini), and the model sees real names, numbers, and figures. If confidentiality requires it, the user must remove or mask client identifiers before loading documents (optionally using the separate `pseudonymisation-gateway` repository manually beforehand). The final `.docx` may carry real names because the advocate signs it.
 
 ### Rule 6 — AI-Assistive Only
 Every output ends, implicitly or explicitly, with:
@@ -98,7 +98,7 @@ Each command reads its canonical specification from `agents/<name>/<name>.md` vi
 
 PIL (Art. 226) · Civil/Criminal Writ Petition · Criminal Appeal · 482 CrPC / 528 BNSS · Anticipatory Bail (438 / 482 BNSS) · Regular Bail (439 / 483 BNSS) · Contempt · First/Second Appeal · Criminal Revision · MACT · Matrimonial
 
-Each case type has its own template in `skills/ (15 case-type templates + 2 base skills)`. The Format agent loads the matching one based on the user's request.
+Each case type has its own template in `skills/` (13 case-type skills + 2 base skills). The Format agent loads the matching one based on the user's request.
 
 ---
 

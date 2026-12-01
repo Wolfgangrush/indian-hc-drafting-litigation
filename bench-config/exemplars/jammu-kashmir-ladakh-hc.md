@@ -10,6 +10,9 @@
 high_court: "High Court of Jammu & Kashmir and Ladakh"
 bench_seats: ["Srinagar (J&K summer)", "Jammu (J&K winter)", "Leh (Ladakh)"]
 state: "Jammu & Kashmir (UT), Ladakh (UT)"
+court_header_line: |
+  IN THE HIGH COURT OF JAMMU & KASHMIR AND LADAKH AT SRINAGAR.
+                                             # Default fallback; use Jammu or Leh line below when filing at those seats
 court_header_line_jammu: |
   IN THE HIGH COURT OF JAMMU & KASHMIR AND LADAKH AT JAMMU.
 court_header_line_srinagar: |

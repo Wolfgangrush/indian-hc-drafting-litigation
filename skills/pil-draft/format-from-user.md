@@ -34,13 +34,13 @@ ACT CODE matches PIL/CRPIL per HC taxonomy.
 
 ```
 PUBLIC INTEREST LITIGATION UNDER ARTICLE 226 OF THE CONSTITUTION OF INDIA
-READ WITH RULES OF THE HON'BLE HIGH COURT OF JUDICATURE AT BOMBAY ([PLACE] BENCH)
+READ WITH {{bench_config.pil_rules}}
 ```
 
 ### Parties terminology
 
 - **PETITIONER:** the public-interest applicant (individual, NGO, or association)
-- **RESPONDENT:** State of Maharashtra + relevant authorities + any private respondents whose interest is in question
+- **RESPONDENT:** State of <State> / Union Territory + relevant authorities + any private respondents whose interest is in question
 
 ### Mandatory bona fides paragraph
 
@@ -95,11 +95,11 @@ Standard Civil WP prayer pattern works. Common PIL-specific reliefs:
 
 ## Section order in final .docx
 
-Same as Civil WP:
+Same as Civil WP (`_hc_pleading_base` canonical order):
 1. Main Petition
-2. List of Annexures
+2. Index
 3. Synopsis
-4. Index
+4. List of Annexures
 
 ## NOTES FOR DRAFTER
 

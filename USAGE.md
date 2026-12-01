@@ -11,7 +11,8 @@ End-user guide for any advocate who wants to use this plugin to draft High Court
 | **A Claude-compatible runtime** | This plugin runs inside any Anthropic-compatible runtime that parses the standard SKILL.md plugin format |
 | **An active Anthropic API account** | The plugin invokes the Anthropic API through your chosen runtime; usage is billed to your account |
 | **Microsoft Word or LibreOffice** | To open and review the `.docx` output |
-| **`pandoc`** (recommended) | `brew install pandoc` on Mac, `sudo apt install pandoc` on Linux |
+| **`pandoc`** (required) | `brew install pandoc` on Mac, `sudo apt install pandoc` on Linux, `winget install JohnMacFarlane.Pandoc` on Windows |
+| **Python 3 + `python-docx`** (required) | `pip install -r requirements.txt` (needed by `fix_docx_tables.py` and `pair_md_to_docx.py` on Windows/macOS/Linux) |
 | **Your case folder** | A directory containing the case documents |
 | **Your bench-config** | One-time setup: copy `bench-config/bench-config-template.md` to your case folder, rename to `bench-config.md`, fill in your specific HC bench's values |
 | **Your State's Court-Fees Act PDF** (where applicable) | For matters requiring State Court-Fees citation |
@@ -21,7 +22,7 @@ End-user guide for any advocate who wants to use this plugin to draft High Court
 ## 2. Install the plugin
 
 ```bash
-git clone https://github.com/wolfgang-rush/indian-hc-drafting \
+git clone https://github.com/Wolfgangrush/indian-hc-drafting-litigation \
   <your-anthropic-plugins-folder>/indian-hc-drafting
 ```
 
@@ -33,7 +34,7 @@ Verify the plugin loads in your runtime according to your runtime's standard plu
 
 ### 3a. Bench-config
 
-The plugin ships with a template at `bench-config/bench-config-template.md`. This is THE most important one-time setup step for non-an Indian High Court users.
+The plugin ships with a template at `bench-config/bench-config-template.md`. This is THE most important one-time setup step for non-Bombay High Court users.
 
 ```bash
 # Copy template to your case folder
@@ -48,9 +49,9 @@ Then open `bench-config.md` and fill in the values for your bench:
 - **Paper size, font, spacing, margins** per your bench's Registry direction
 - (Several other fields — see the template)
 
-If you practise at an Indian High Court, the template's default values already match your bench. Minimal edits needed.
+If you practise at the Bombay High Court, the template's default values already match your bench. Minimal edits needed.
 
-For other HCs, the template's default values are an Indian High Court — you'll need to replace each value with your bench's actual values. Pull from your bench's Practice Notes and Civil/Criminal Manual.
+For other HCs, the template's default values are for the Bombay High Court — you'll need to replace each value with your bench's actual values. Pull from your bench's Practice Notes and Civil/Criminal Manual.
 
 You only do bench-config setup ONCE per Anthropic installation, then save a master copy for re-use across cases. The plugin reads `bench-config.md` from each case folder at run-time.
 
@@ -69,7 +70,7 @@ $EDITOR civil-wp-draft/format-from-user.md
 # ... and the remaining eleven case-type skills
 ```
 
-If you skip this step, the Drafter will fail-stop on the first invocation and remind you.
+If a `format-from-user.md` file is missing, Format halts and asks for it. For skills whose `format-from-user.md` still contains starter placeholder instructions (rather than custom chamber prose), Format and Drafter fall back to `skills/_hc_pleading_base/SKILL.md` plus the case-type `SKILL.md` metadata and note that you should review the phrasing before filing.
 
 ---
 
@@ -156,17 +157,17 @@ Other invocation phrases:
 | `mact-draft` | "draft mact claim" · "draft motor accident claim" |
 | `mat-draft` | "draft matrimonial petition" · "draft hma petition" |
 
-The six-agent pipeline runs (Reader → Format → Drafter → Verifier → Refiner → Overseer) and produces:
+By default, the required pipeline runs Stages 1–3 (Reader → Format → Drafter) and stops after producing `draft-v1.md` and `draft-v1.docx`. Stages 4–6 (Verifier → Refiner → Overseer) are **optional** quality-control layers (see `skills/_drafting_common/SKILL.md` §Pipeline-optionality) that you can explicitly invoke when needed:
 
 ```
 case-folder/
-├── case-facts.md
-├── format-shell.md
-├── draft-v1.md           draft-v1.docx
-├── verification-report.md
-├── draft-v2.md           draft-v2.docx
-├── opposing-notes.md
-└── final-draft.docx      ← OPEN THIS IN WORD
+├── case-facts.md           case-facts.docx        (Stage 1 — Reader)
+├── format-shell.md         format-shell.docx      (Stage 2 — Format)
+├── draft-v1.md             draft-v1.docx          (Stage 3 — Drafter; default exit)
+├── verification-report.md  verification-report.docx (Stage 4 — Verifier, optional)
+├── draft-v2.md             draft-v2.docx          (Stage 5 — Refiner, optional)
+├── opposing-notes.md       opposing-notes.docx    (Stage 6 — Overseer, optional)
+└── final-draft.md          final-draft.docx       (Stage 6 — Overseer, optional)
 ```
 
 ---
@@ -210,8 +211,8 @@ Supply these via your `bench-config.md` per case folder, AND check your bench's 
 
 ## 9. Help and contact
 
-- Bug reports / feature requests / bench-config contributions: open a GitHub Issue at https://github.com/wolfgang-rush/indian-hc-drafting/issues
-- This project does not have an email contact channel and does not accept private legal-services inquiries.
+- Bug reports / feature requests / bench-config contributions: open a GitHub Issue at https://github.com/Wolfgangrush/indian-hc-drafting-litigation/issues
+- This repository does not accept private legal-services inquiries; see `PRIVACY.md` for privacy-policy contact details.
 - The plugin is released under the MIT licence — see `LICENSE`.
 - For provenance and Bar Council Rule 36 compliance details, see `NOTICE.md`.
 
@@ -222,7 +223,7 @@ Supply these via your `bench-config.md` per case folder, AND check your bench's 
 | Problem | Fix |
 |---|---|
 | Drafter halts with `STYLE.FAIL_STOP` | You haven't pasted style references into `format-from-user.md`. Open each file and paste your preferred style. |
-| Output Court header is "an Indian High Court" but I practise at a different HC | Your case folder's `bench-config.md` is either missing or contains the default Bombay values. Copy the template, fill in your bench's values, save in the case folder. |
+| Output Court header is "IN THE HIGH COURT OF JUDICATURE AT BOMBAY..." but I practise at a different HC | Your case folder's `bench-config.md` is either missing or contains the default Bombay values. Copy the template, fill in your bench's values, save in the case folder. |
 | Reader halts with `Need PDF` | You've referenced a statute (e.g., HMA, MVA) whose PDF is not in your case folder's `laws/` subfolder. Add the PDF. |
 | Annexure markers come out as `ANNEXURE-A` but my HC uses different convention | Update `bench-config.md` Section 6 (annexure-prefix) to your bench's convention. |
 | Many `[CITATION NEEDED]` placeholders in the output | The plugin won't generate citations from memory. Add the citations you intend to rely on to `citations.md`, then re-run; OR accept the placeholders and fill them manually post-draft. |

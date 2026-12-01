@@ -28,7 +28,7 @@ pil_rules: |
   Bombay High Court Public Interest Litigation Rules, 2010
 ```
 
-## Section 3-12 — As per an Indian High Court exemplar
+## Section 3-12 — As per Bombay High Court exemplar
 
 Most values mirror `bombay-hc.md` except:
 
@@ -36,7 +36,7 @@ Most values mirror `bombay-hc.md` except:
 counsel_place: "MUMBAI"                     # Different from "[PLACE]"
 ```
 
-The Principal Bench also handles Original Side jurisdiction (commercial matters, admiralty, testamentary/intestate, etc.), which the bench you specify does not. For Original Side matters, refer to an Indian High Court (Original Side) Rules; cause title may differ slightly (e.g., "ON THE ORIGINAL SIDE" sub-line for OS suits).
+The Principal Bench also handles Original Side jurisdiction (commercial matters, admiralty, testamentary/intestate, etc.), which the regional benches do not. For Original Side matters, refer to the Bombay High Court (Original Side) Rules; cause title may differ slightly (e.g., "ON THE ORIGINAL SIDE" sub-line for OS suits).
 
 For Appellate Side matters at the Principal Bench, the rest of the conventions are the same as [bench city].
 

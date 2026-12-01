@@ -1,6 +1,6 @@
 # `reference.docx` — Pre-customised pandoc template
 
-The shipped `reference.docx` in this folder is **pre-customised for an Indian High Court formatting** (per `bench-config/exemplars/bombay-hc.md` Section 9). The Drafter agent uses it via pandoc's `--reference-doc` flag to render every `.docx` output with locked Word styles.
+The shipped `reference.docx` in this folder is **pre-customised for Bombay High Court formatting** (per `bench-config/exemplars/bombay-hc.md` Section 9). The Drafter agent uses it via pandoc's `--reference-doc` flag to render every `.docx` output with locked Word styles.
 
 ---
 
@@ -11,14 +11,15 @@ The shipped `reference.docx` in this folder is **pre-customised for an Indian Hi
 | Paper size | A4 (21.0 × 29.7 cm) |
 | Margins | 4 cm left · 2.5 cm right / top / bottom |
 | Body (Normal) | Times New Roman 14pt · 1.5 line spacing · justified · 0.5 cm first-line indent |
-| Heading 1 | TNR 14pt · **bold** · centered (court header, case-number, cover-page anchors) |
-| Heading 2 | TNR 14pt · **bold** · centered · letter-spacing widened for the `F A C T S` effect |
-| Heading 3 | TNR 14pt · **bold** · left-aligned (ground sub-headers, application titles) |
-| Title style | TNR 14pt · **bold** · centered |
-| Tables | `tblLayout = fixed` (honours column widths set in Markdown pipe-tables) |
-| Page numbers | Centred at bottom, TNR 11pt |
+| Heading 1 | TNR 14pt · **bold** · centered · not underlined (court header, case-number, cover-page anchors) |
+| Heading 2 | TNR 14pt · **bold** · **UNDERLINED** · centered · letter-spacing widened for the `F A C T S` effect |
+| Heading 3 | TNR 14pt · **bold** · **UNDERLINED** · centered (unspaced section headers, statutory openings, application titles) |
+| Heading 4 | TNR 14pt · **bold** · **UNDERLINED** · left-aligned (`MOST RESPECTFULLY SHEWETH:`) |
+| Title style | TNR 14pt · **bold** · **UNDERLINED** · centered |
+| Tables | `tblLayout = fixed` (table column widths enforced post-pandoc by `fix_docx_tables.py`) |
+| Page numbers | Centred at top of page (TOP CENTER), TNR 12pt |
 
-Drafter writes Markdown using `# Heading 1` / `## Heading 2` / `### Heading 3` per the `_hc_pleading_base/SKILL.md` heading-discipline contract. Pandoc maps the headings to the locked styles. The render is filing-grade out of the box.
+Drafter writes Markdown using `# Heading 1` / `## Heading 2` / `### Heading 3` / `#### Heading 4` per the `_hc_pleading_base/SKILL.md` heading-discipline contract. Pandoc maps the headings to the locked styles. The render is filing-grade out of the box.
 
 ---
 

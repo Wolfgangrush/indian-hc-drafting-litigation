@@ -11,7 +11,7 @@ Also referenced by `pil-draft` per the user note (PIL format = Civil WP format).
 ## ① MAIN PETITION — exact format pattern
 
 ```
-IN THE HIGH COURT OF JUDICATURE AT BOMBAY BENCH AT [BENCH CITY]
+{{bench_config.court_header_line}}
 
 WRIT PETITION No.                 /<YEAR>
 ACT CODE -
@@ -44,56 +44,56 @@ WRIT PETITION UNDER ARTICLE 226 AND 227 OF THE CONSTITUTION OF INDIA
 
 F A C T S
 
-  •	[Opening fact paragraph identifying parties' positions in lower court — e.g., "The Respondent was the original Plaintiff and the Petitioner was the original defendant in <case-no> before the learned <trial court> (Parties are hereinafter referred to as 'Plaintiff' and 'Defendant')."]
+**1.**    [Opening fact paragraph identifying parties' positions in lower court — e.g., "The Respondent was the original Plaintiff and the Petitioner was the original defendant in <case-no> before the learned <trial court> (Parties are hereinafter referred to as 'Plaintiff' and 'Defendant')."]
 
-  •	[Plaintiff's case in trial court — paragraph summarising plaintiff's pleadings and reliefs sought.]
+**2.**    [Plaintiff's case in trial court — paragraph summarising plaintiff's pleadings and reliefs sought.]
 
-  •	[Plaintiff's pleadings in detail — multiple paragraphs as needed. Each substantive document referenced inline:
+**3.**    [Plaintiff's pleadings in detail — multiple paragraphs as needed. Each substantive document referenced inline:
       "The copy of plaint dated <date> in <case-no> filed by the plaintiff is marked and annexed herewith as ANNEXURE-B."]
 
-  •	[Defendant's written statement summary — paragraph(s).]
+**4.**    [Defendant's written statement summary — paragraph(s).]
 
-  •	[Defendant's specific defenses with documentary references:
+**5.**    [Defendant's specific defenses with documentary references:
       "The copy of written statement filed by the defendant in <case-no> dated <date> is marked and annexed herewith as ANNEXURE-C."]
 
-  •	[Issues framed by trial court — single paragraph + ANNEXURE-D]
+**6.**    [Issues framed by trial court — single paragraph + ANNEXURE-D]
 
-  •	[Plaintiff's evidence — deposition + documents:
+**7.**    [Plaintiff's evidence — deposition + documents:
       "Plaintiff entered into witness box and examined himself as PW-1 (Exh.<N>). The copy of deposition of plaintiff (PW-1) dated <date> is marked and annexed herewith as ANNEXURE-E."
       "Plaintiff has placed on record documents vide list of documents dated <date>. The copies of list of documents dated <date> along with documents are marked and annexed herewith as ANNEXURE-F (Colly.)"]
 
-  •	[Defendant's evidence — same pattern. ANNEXURE-G + H (Colly).]
+**8.**    [Defendant's evidence — same pattern. ANNEXURE-G + H (Colly).]
 
-  •	[Trial court judgment + ANNEXURE-I]
+**9.**    [Trial court judgment + ANNEXURE-I (apply `bench_config.annexure_letter_omissions` — e.g., for Karnataka HC, omit letter `I` and use `J` directly)]
 
-  •	[First appeal narrative — defendant filed Regular Civil Appeal, applications during appeal, etc.]
+**10.**   [First appeal narrative — defendant filed Regular Civil Appeal, applications during appeal, etc.]
 
-  •	[Multiple inline annexures for orders rejecting interim applications during appeal — ANNEXURE-J, K, L, M, N as needed.]
+**11.**   [Multiple inline annexures for orders rejecting interim applications during appeal — ANNEXURE-J, K, L, M, N as needed (skipping `I` where omitted).]
 
-  •	[First appellate court judgment + reference back to ANNEXURE-A for the impugned final order.]
+**12.**   [First appellate court judgment + reference back to ANNEXURE-A for the impugned final order.]
 
  	Being aggrieved by <combined impugned orders with annexure refs>.
 
 
 G R O U N D S
 
-  •	That the learned trial Court as well as learned First Appellate Court erred in law and also in fact, in passing the decree in favour of plaintiff.
+**1.**    That the learned trial Court as well as learned First Appellate Court erred in law and also in fact, in passing the decree in favour of plaintiff.
 
-  •	[Substantive case-specific grounds. Each begins with: "That the learned <court> erred in <action>" or "That the learned <court> failed to appreciate <legal principle>" or "That the learned <court> should have <correct action>".]
+**2.**    [Substantive case-specific grounds. Each begins with: "That the learned <court> erred in <action>" or "That the learned <court> failed to appreciate <legal principle>" or "That the learned <court> should have <correct action>".]
 
-  •	[Where citations are invoked: "in view of judgment of Hon'ble Apex Court in case of <Name v. Name> (<citation>)" — but only if citation has been verified, never fabricate.]
+**3.**    [Where citations are invoked: "in view of judgment of Hon'ble Apex Court in case of <Name v. Name> (<citation>)" — but only if citation has been verified, never fabricate.]
 
-  •	Otherwise also judgment passed by the learned First Appellate Court and learned trial Court is illegal, erroneous and liable to be set aside.
+**4.**    Otherwise also judgment passed by the learned First Appellate Court and learned trial Court is illegal, erroneous and liable to be set aside.
 
-  •	[Stay-relevant ground where stay sought: "That the suit premises is the only place where defendant is doing his business... if executed, the defendant and his family will be on street. Therefore it is necessary in the interest of justice to grant stay..."]
+**5.**    [Stay-relevant ground where stay sought: "That the suit premises is the only place where defendant is doing his business... if executed, the defendant and his family will be on street. Therefore it is necessary in the interest of justice to grant stay..."]
 
-  •	The learned counsel undertakes to file English translation of the Marathi documents if any or as and when directed by this Hon'ble Court.
+**6.**    The learned counsel undertakes to file English translation of the vernacular / regional-language documents if any or as and when directed by this Hon'ble Court.
 
-  •	The petitioner is not having any other alternate as much as equally effective remedy than to approach this Hon'ble court for the redressal of their grievances.
+**7.**    The petitioner is not having any other alternate as much as equally effective remedy than to approach this Hon'ble court for the redressal of their grievances.
 
-  •	[Caveat handling where applicable: "Petitioner has received notice of caveat from Advocate of respondent, petitioner undertakes to serve notice of instant petition on the learned Advocate for the respondent in caveat."]
+**8.**    [Caveat handling where applicable: "Petitioner has received notice of caveat from Advocate of respondent, petitioner undertakes to serve notice of instant petition on the learned Advocate for the respondent in caveat."]
 
-  •	The petitioner crave the leave of this Hon'ble Court to alter/amend the above grounds as and when required.
+**9.**    The petitioner crave the leave of this Hon'ble Court to alter/amend the above grounds as and when required.
 
 
 PRAYER-
@@ -131,7 +131,7 @@ COUNSEL FOR PETITIONER
 ## ② INDEX
 
 ```
-IN THE HIGH COURT OF JUDICATURE AT BOMBAY BENCH AT [BENCH CITY]
+{{bench_config.court_header_line}}
 
 WRIT PETITION No.                 /<YEAR>
 ACT CODE -
@@ -142,7 +142,7 @@ PETITIONER:-
 ///Versus///
 
 RESPONDENT:-
-<Name / "The State of Maharashtra">
+<Name / "The State of <State> / Union Territory">
 
 
 I N D E X
@@ -163,7 +163,7 @@ COUNSEL FOR PETITIONER
 ## ③ SYNOPSIS
 
 ```
-IN THE HIGH COURT OF JUDICATURE AT BOMBAY BENCH AT [BENCH CITY]
+{{bench_config.court_header_line}}
 
 WRIT PETITION No.                 /<YEAR>
 ACT CODE -
@@ -222,17 +222,17 @@ LIST OF ANNEXURES
 ## SECTION ORDER IN FINAL .docx
 
 1. Main Petition (Cause Title → Parties → Statutory Opening → Salutation → ANNEXURE-A intro → FACTS → GROUNDS → PRAYER → Counsel block)
-2. List of Annexures
+2. Index
 3. Synopsis
-4. Index
+4. List of Annexures
 
-Note: master template orders Main → List → Synopsis → Index. Some chambers use Index → Synopsis → Main. Preserve master order; if the user wants reordering, edit.
+Note: This follows `_hc_pleading_base` canonical order. If a chamber prefers `Main → List → Synopsis → Index` or `Index → Synopsis → Main`, edit the order here.
 
 ## NOTES FOR DRAFTER
 
 - **Parties terminology:** PETITIONER / RESPONDENT (not Appellant/Applicant).
-- **Parties separator:** `///VERSUS///` (uppercase) in main petition; `///Versus///` (mixed case) in Index/Synopsis/List.
-- **Court header:** "IN THE HIGH COURT OF JUDICATURE AT BOMBAY BENCH AT [BENCH CITY]" (NO period at end — distinct from Cri Appeal).
+- **Parties separator:** `///VERSUS///` (uppercase) in main petition; `///Versus///` (mixed case) in Index/Synopsis/List (or per `bench_config.parties_separator`).
+- **Court header:** sourced from `{{bench_config.court_header_line}}`.
 - **Statutory opening:** "CONSTITUTION" — note the correct spelling (a common typo is "CONSTITUION" without the second "T"; the Registry rejects pleadings with this misspelling).
 - **Salutation:** "The petitioner most humbly begs to submits as under-" (single line, hyphen ending).
 - **Filing intent line** (after ANNEXURE-A intro): "The Petitioner is filing this instant writ petition on the following facts and grounds."

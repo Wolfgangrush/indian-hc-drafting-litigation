@@ -42,7 +42,7 @@ parties_separator: "...VERSUS..."          # Title Case bold "Versus" common; ..
 ## Section 4 — Section headers
 
 ```yaml
-section_headers_style: title-case          # "Facts", "Grounds", "Synopsis" — NOT spaced like an Indian High Court
+section_headers_style: title-case          # "Facts", "Grounds", "Synopsis" — NOT spaced like the Bombay High Court
 ```
 
 ## Section 5 — Salutation and connective phrases

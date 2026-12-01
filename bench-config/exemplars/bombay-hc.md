@@ -1,7 +1,9 @@
-# bench-config — Bombay High Court (the bench you specify)
+# bench-config — Bombay High Court (generic bench template, the bench you specify)
 
 **Validation depth:** Researched · awaiting Registry-acceptance validation.
-**Source authorities:** Bombay High Court (Appellate Side) Rules 1960; an Indian High Court (your bench) Practice Notes; an Indian High Court Civil Manual; an Indian High Court Criminal Manual.
+**Source authorities:** Bombay High Court (Appellate Side) Rules 1960; Bombay High Court Bench Practice Notes; Bombay Civil Manual; Bombay Criminal Manual.
+
+> **Template note:** For Principal Bench (Mumbai), Aurangabad Bench, or Goa Bench, use the dedicated exemplars (`bombay-hc-principal-mumbai.md`, `bombay-hc-aurangabad.md`, `bombay-hc-goa.md`). When copying this generic Bombay exemplar into your case folder, replace `[Your Bench]`, `[BENCH CITY]`, and `[PLACE]` with your bench's seat.
 
 ---
 
@@ -15,7 +17,7 @@ court_header_line: |
   IN THE HIGH COURT OF JUDICATURE AT BOMBAY BENCH AT [BENCH CITY].
 ```
 
-Note the period at the end of the Court header — an Indian High Court convention.
+Note the period at the end of the Court header — a Bombay High Court convention.
 
 ## Section 2 — Procedural Rules
 

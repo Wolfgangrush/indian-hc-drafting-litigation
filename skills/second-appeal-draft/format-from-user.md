@@ -10,7 +10,7 @@ This file is the authoritative format reference for `second-appeal-draft` skill.
 ## ① MAIN APPEAL — exact format pattern
 
 ```
-IN THIS HON'BLE COURT OF JUDICATURE AT BOMBAY BENCH AT [BENCH CITY].
+{{bench_config.court_header_line}}
 
 SECOND APPEAL NO.                 /<YEAR>
 ACT CODE NO.                     .
@@ -64,45 +64,45 @@ MOST RESPECTFULLY SHEWETH
 
 
 F A C T S
-  •	 	It is submitted that the present dispute involves <subject matter description — e.g., "the ancestral agricultural land bearing Gat No. <N>, ad-measuring <area>, situated at <village>">.
+**1.**    It is submitted that the present dispute involves <subject matter description — e.g., "the ancestral agricultural land bearing Gat No. <N>, ad-measuring <area>, situated at <village>">.
 
-  •	It is submitted that, the Appellant and the Respondents are <relationship description — e.g., "the legal heirs of the deceased <Name>">. <Genealogy / family tree facts establishing the dispute.>
+**2.**    It is submitted that, the Appellant and the Respondents are <relationship description — e.g., "the legal heirs of the deceased <Name>">. <Genealogy / family tree facts establishing the dispute.>
 
-  •	It is submitted that the Appellant/Plaintiff <prior procedural history — e.g., "had previously filed <prior case-no> for partition and separate possession of the suit property, which came to be dismissed on <date>">.
+**3.**    It is submitted that the Appellant/Plaintiff <prior procedural history — e.g., "had previously filed <prior case-no> for partition and separate possession of the suit property, which came to be dismissed on <date>">.
 
-  •	Consequently, the Appellant instituted <next-step action — e.g., "a fresh suit for partition and separate possession, registered as <case-no>">, before the Court of <trial court>, praying for <relief>. The copy of the Plaint submitted in the Trial Court in <case-no> is annexed herewith and marked as ANNEXURE-B.
+**4.**    Consequently, the Appellant instituted <next-step action — e.g., "a fresh suit for partition and separate possession, registered as <case-no>">, before the Court of <trial court>, praying for <relief>. The copy of the Plaint submitted in the Trial Court in <case-no> is annexed herewith and marked as ANNEXURE-B.
 
-  •	The learned <trial court designation> (Presided over by <judge>), vide Judgment and Decree dated <date>, dismissed <case-no>. The Trial Court held that <ratio of trial court — case-specific>. The copy of the Trial Court Judgment and Decree dated <date> in <case-no> is annexed herewith and marked as ANNEXURE-C.
+**5.**    The learned <trial court designation> (Presided over by <judge>), vide Judgment and Decree dated <date>, dismissed <case-no>. The Trial Court held that <ratio of trial court — case-specific>. The copy of the Trial Court Judgment and Decree dated <date> in <case-no> is annexed herewith and marked as ANNEXURE-C.
 
-  •	Being aggrieved by the Trial Court's judgment, the Appellant <appellate procedural history — e.g., "sought to prefer an appeal before the District Court. However, due to <reason>, an inadvertent delay occurred in preferring the appeal. The Appellant ... filed an application under Section 5 of the Limitation Act for condonation of delay, which was registered as <case-no> before the <appellate court>">.
+**6.**    Being aggrieved by the Trial Court's judgment, the Appellant <appellate procedural history — e.g., "sought to prefer an appeal before the District Court. However, due to <reason>, an inadvertent delay occurred in preferring the appeal. The Appellant ... filed an application under Section 5 of the Limitation Act for condonation of delay, which was registered as <case-no> before the <appellate court>">.
 
-  •	The learned <first appellate court designation>, vide Judgment and Order dated <date>, <action — e.g., "rejected the Appellant's application for condonation of delay">. The Appellate Court observed that <ratio of appellate court — case-specific>. The copy of the Impugned Order passed by the Appellate Court in <case-no> dated <date> is annexed herewith and marked as ANNEXURE-A.
+**7.**    The learned <first appellate court designation>, vide Judgment and Order dated <date>, <action — e.g., "rejected the Appellant's application for condonation of delay">. The Appellate Court observed that <ratio of appellate court — case-specific>. The copy of the Impugned Order passed by the Appellate Court in <case-no> dated <date> is annexed herewith and marked as ANNEXURE-A.
 
-  •	[Closing fact paragraph explaining the procedural posture and why direct approach to HC by Second Appeal is appropriate.]
+**8.**    [Closing fact paragraph explaining the procedural posture and why direct approach to HC by Second Appeal is appropriate.]
 
 
 SUBSTANTIAL QUESTIONS OF LAW
 
-  •	Whether the learned <First Appellate Court / Trial Court> committed a substantial error of law in <action> in <case-no> vide the impugned order dated <date>, by <legal characterisation of the error — e.g., "adopting a hyper-technical and pedantic approach rather than a liberal and justice-oriented approach">, thereby <consequence — e.g., "unjustly denying the Appellant her statutory right to have her First Appeal heard on merits">?
+**1.**    Whether the learned <First Appellate Court / Trial Court> committed a substantial error of law in <action> in <case-no> vide the impugned order dated <date>, by <legal characterisation of the error — e.g., "adopting a hyper-technical and pedantic approach rather than a liberal and justice-oriented approach">, thereby <consequence — e.g., "unjustly denying the Appellant her statutory right to have her First Appeal heard on merits">?
 
-  •	Whether the learned <court> committed error in appreciating <legal concept / phrase / principle — case-specific> as defined in / under <statutory provision>?
+**2.**    Whether the learned <court> committed error in appreciating <legal concept / phrase / principle — case-specific> as defined in / under <statutory provision>?
 
-  •	Whether the learned <court> erred in law and committed a jurisdictional error in <action — case-specific> without <required step — e.g., "framing issue on the point of Res Judicata">?
+**3.**    Whether the learned <court> erred in law and committed a jurisdictional error in <action — case-specific> without <required step — e.g., "framing issue on the point of Res Judicata">?
 
-  •	Whether the learned <court> failed to appreciate the settled legal position that <legal principle being invoked — case-specific>?
+**4.**    Whether the learned <court> failed to appreciate the settled legal position that <legal principle being invoked — case-specific>?
 
-  •	Whether the <court> committed a patent error in applying <statutory provision — case-specific> without strictly verifying whether <required pre-condition>?
+**5.**    Whether the <court> committed a patent error in applying <statutory provision — case-specific> without strictly verifying whether <required pre-condition>?
 
-  •	Whether the cumulative effect of <combined errors> has resulted in a grave miscarriage of justice, permanently depriving the Appellant — <appellant character — e.g., "a lone, uneducated agriculturalist"> — of <right being denied>?
+**6.**    Whether the cumulative effect of <combined errors> has resulted in a grave miscarriage of justice, permanently depriving the Appellant — <appellant character — e.g., "a lone, uneducated agriculturalist"> — of <right being denied>?
 
   [Each question framed as "Whether..." with case-specific legal substance. SA u/s 100 maintainability requires SQL — no case-specific framing = no SA.]
 
 
-  •	The Appellants have not filed any other Appeal in the subject matter either before this Hon'ble Court or before Supreme Court of India.
+**9.**    The Appellants have not filed any other Appeal in the subject matter either before this Hon'ble Court or before Supreme Court of India.
 
-  •	The Appellants craves leave to add or amend the Appeal if necessary. The Appellant craves leave to file more documents if necessary.
+**10.**   The Appellants craves leave to add or amend the Appeal if necessary. The Appellant craves leave to file more documents if necessary.
 
-  •	The Appellants undertakes to file the translated copies of the vernacular documents as and when directed by this Hon'ble Court.
+**11.**   The Appellants undertakes to file the translated copies of the vernacular documents as and when directed by this Hon'ble Court.
 
 
 P R A Y E R:
@@ -137,7 +137,7 @@ COUNSEL FOR APPELLANT
 ## ② INDEX — exact format pattern
 
 ```
-IN THIS HON'BLE COURT OF JUDICATURE AT BOMBAY BENCH AT [BENCH CITY].
+{{bench_config.court_header_line}}
 
 SECOND APPEAL NO.                 /<YEAR>
 ACT CODE. ________
@@ -168,7 +168,7 @@ COUNSEL FOR APPELLANT
 ## ③ SYNOPSIS — exact format pattern
 
 ```
-IN THIS HON'BLE COURT OF JUDICATURE AT BOMBAY BENCH AT [BENCH CITY].
+{{bench_config.court_header_line}}
 
 SECOND APPEAL NO.                 /<YEAR>
 ACT CODE. ________
@@ -212,7 +212,7 @@ COUNSEL FOR APPELLANT
 ## ④ LIST OF ANNEXURES — auto-built from inline markers
 
 ```
-IN THIS HON'BLE COURT OF JUDICATURE AT BOMBAY BENCH AT [BENCH CITY].
+{{bench_config.court_header_line}}
 
 SECOND APPEAL NO.                 /<YEAR>
 ACT CODE. ________
@@ -247,12 +247,12 @@ For Second Appeal, the single .docx contains, in this order:
 4. List of Annexures
 5. [Optional] Stay Application (where interim relief sought separately)
 
-Note ordering difference from Criminal Appeal: SA places Index/Synopsis BEFORE Main Appeal in some chambers' practice. the user's the Second Appeal master template suggests Synopsis-then-Main is preferred for SA.
+Note ordering difference from `_hc_pleading_base`'s default `Main → Index → Synopsis → List of Annexures`: SA chambers commonly place Index/Synopsis BEFORE Main Appeal (the Second Appeal master template prefers Index-and-Synopsis-then-Main). If using `_hc_pleading_base`'s default order, adjust here.
 
 ## NOTES FOR DRAFTER
 
 - **SUBSTANTIAL QUESTIONS OF LAW is the central section** — replaces "GROUNDS" of appeals/petitions. Maintainability requires at least one SQL clearly framed.
-- **Court header variation:** SA uses "IN THIS HON'BLE COURT" (note "THIS" + "HON'BLE") rather than Cri Appeal's "IN THE HIGH COURT".
+- **Court header variation:** sourced from `{{bench_config.court_header_line}}` (some civil SA masters use "IN THIS HON'BLE COURT..." where local practice uses it).
 - **Parties separator:** `//Versus//` (double slashes lowercase) on civil side, vs `///VERSUS///` on criminal side.
 - **Salutation:** civil side uses "MOST RESPECTFULLY SHEWETH" instead of criminal-side "humbly and respectfully begs to submits".
 - **Court fees note:** appears on civil-side after statutory opening — "Court Fees of Rs. <amount>/- is paid, same as paid before the lower courts".
