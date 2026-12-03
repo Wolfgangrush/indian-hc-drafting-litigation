@@ -12,10 +12,11 @@ Please refer to that document for the authoritative statement on data collection
 **Plain summary** (non-binding — the canonical document linked above governs):
 
 1. This plugin does not collect, store, or transmit any user data to the Publisher.
-2. The plugin runs locally inside the user's Claude Code installation.
-3. User case-folder contents flow only between the user and Anthropic's Claude API in the normal course of Claude Code operation, per Anthropic's Privacy Policy: https://www.anthropic.com/legal/privacy
-4. The Publisher operates no server, telemetry, analytics service, or data-collection infrastructure of any kind in connection with this plugin.
-5. Users handling privileged client material should make supply-of-content decisions consistent with Section 132 of the Bharatiya Sakshya Adhiniyam 2023 / Section 126 of the Indian Evidence Act 1872 and applicable bar-council confidentiality rules.
+2. The plugin runs locally inside your Claude Code or Gemini CLI installation, with no built-in pseudonymisation.
+3. The case documents you load are sent to the AI model you use (Claude or Gemini), and the model sees real names, numbers, and figures (see Anthropic's Privacy Policy: https://www.anthropic.com/legal/privacy or Google's Gemini API terms when using Gemini).
+4. Any `[Placeholder]` labels in `case-facts.md` or templates are a drafting aid, NOT a privacy control. If confidentiality requires it, remove or mask client identifiers before loading documents (you can optionally use the separate [pseudonymisation-gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) repository manually beforehand).
+5. The Publisher operates no server, telemetry, analytics service, or data-collection infrastructure of any kind in connection with this plugin.
+6. Users handling privileged client material should make supply-of-content decisions consistent with Section 132 of the Bharatiya Sakshya Adhiniyam 2023 / Section 126 of the Indian Evidence Act 1872 and applicable bar-council confidentiality rules.
 
 ---
 
