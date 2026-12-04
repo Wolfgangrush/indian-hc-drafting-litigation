@@ -241,6 +241,6 @@ Note: This follows `_hc_pleading_base` canonical order. If a chamber prefers `Ma
 - **The "ALTERNATIVELY" branch** is critical for civil WP — captures the alternative relief if main is not granted.
 - **"Caveat undertaking" clause** appears where opposing side has filed caveat — required for WP under HC rules.
 - **"Equally effective remedy"** clause is mandatory — Article 226 maintainability requires no alternative remedy.
-- **Counsel block** (Sunil format): "COUNSEL FOR PETITIONER" line BEFORE counsel name (different from Cri Appeal where counsel name comes first).
-- **Inline annexure markers** can run very high — Sunil master has A through N (14 annexures). Drafter must keep track precisely.
+- **Counsel block** (Format B): "COUNSEL FOR PETITIONER" line BEFORE counsel name (different from Cri Appeal where counsel name comes first).
+- **Inline annexure markers** can run very high — the Format B master has A through N (14 annexures). Drafter must keep track precisely.
 - **Each documentary reference** uses pattern: "The copy of <doc> dated <date> is marked and annexed herewith as ANNEXURE-<X>" — exact phrasing.

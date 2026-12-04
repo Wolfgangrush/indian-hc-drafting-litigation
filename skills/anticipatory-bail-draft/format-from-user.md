@@ -204,7 +204,7 @@ LIST OF ANNEXURES
   - (a) Release on anticipatory bail
   - (b) Ad-interim anticipatory bail during pendency
   - (c) Catchall
-- **Counsel block** (Anil format): "COUNSEL FOR APPLICANT" line BEFORE counsel name in parens.
+- **Counsel block** (Format A): "COUNSEL FOR APPLICANT" line BEFORE counsel name in parens.
 - **PRAYER spacing:** master uses `P R A Y E R:` (with spaces) inline with content, not as a standalone heading. Preserve.
 - **No Notes on Limitation block** — ABA isn't time-limited.
 - **No "in jail" affidavit dispensation note** typically — ABA applicant is by definition NOT yet arrested.
